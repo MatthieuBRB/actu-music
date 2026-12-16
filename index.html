@@ -2,12 +2,12 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.scdn.co https://*.spotifycdn.com https://*.dzcdn.net data:; connect-src 'self' https://api.spotify.com https://accounts.spotify.com; frame-src https://open.spotify.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.scdn.co https://*.spotifycdn.com https://*.dzcdn.net data:; connect-src 'self' https://api.spotify.com https://accounts.spotify.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#5b0f34">
 <title>Mes découvertes</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10"></head><body>
+<link rel="stylesheet" href="style.css?v=11"></head><body>
 
 <header class="band"><h1>Mes découvertes</h1>
 <p id="etat" role="status"></p>
@@ -55,7 +55,7 @@
     <details id="choix"><summary><span class="t">Ajouter à</span><span id="resume"></span></summary>
       <div class="dedans"><input id="cherche" type="search" placeholder="Chercher une playlist" aria-label="Chercher une playlist"><div id="listes"></div></div></details>
     <section id="nouv" aria-labelledby="tnouv"><h2 id="tnouv">Playlist Nouveautés</h2>
-      <p>Remplie chaque vendredi matin avec les sorties de tes artistes suivis.</p><a id="voirnouv" class="bouton" target="_blank" rel="noopener" hidden>Ouvrir dans Spotify</a><button id="propre" hidden></button>
+      <p>Remplie chaque vendredi matin avec les sorties de tes artistes suivis. <span id="vidage"></span></p><a id="voirnouv" class="bouton" target="_blank" rel="noopener" hidden>Ouvrir dans Spotify</a><button id="propre" hidden></button>
           <a href="#automatique">Refaire la clé Spotify (tous les 180 jours)</a></section>
   </aside>
   <section class="corps">
@@ -70,4 +70,4 @@
 </main>
 <div id="lot" role="region" aria-label="Sorties cochées" hidden><span id="lotn"></span><button id="lottous">Tout cocher</button><button id="lotnon">Décocher</button><button id="lotadd" class="fort">Ajouter à mes playlists</button></div>
 <div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
-<script src="app.js?v=10"></script></body></html>
+<script src="app.js?v=11"></script></body></html>

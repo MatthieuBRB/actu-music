@@ -109,6 +109,15 @@ async function idSpotify(s) {              // une découverte n'est cherchée su
   }
   throw Object.assign(new Error('introuvable'), { code: 'absent' });
 }
+const lienAlb = s => { const i = idConnu(s); return 'https://open.spotify.com/' + (i ? 'album/' + encodeURIComponent(i) : 'search/' + encodeURIComponent(`${s.art} ${s.nom}`)); };
+/* Ouvre l'album dans Spotify. Au premier clic il faut d'abord le trouver ; à défaut, on ouvre la recherche de Spotify */
+async function ouvrirSpotify(ev, s) {
+  const a = ev.currentTarget; a.href = lienAlb(s); if (idConnu(s) || pauses.search > Date.now() || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
+  const w = matchMedia('(pointer:coarse)').matches ? null : window.open('', '_blank'); if (w) w.opener = null;    // au doigt, même onglet : le téléphone passe la main à l'application
+  await Promise.race([idSpotify(s).catch(() => {}), dort(4000)]);
+  a.href = lienAlb(s); if (!w) location.assign(a.href); else if (!w.closed) w.location.replace(a.href);
+}
 const idConnu = s => s.cle ? (trouve[s.cle] || {}).id || null : s.id;
 async function chercherDecouvertes() {
   if (!decouv) { try { const r = await fetch('decouvertes.json', { cache: 'no-cache' }); decouv = r.ok ? await r.json() : { items: [] }; } catch { decouv = { items: [] }; } }
@@ -150,7 +159,7 @@ function listeDecouv() {
     if (d.rattrapage ? connu(d) : S.has(plat(d.artiste))) continue;
     const cle = cleAlb(d.artiste, d.titre), t = trouve[cle] || {}, n = d.rattrapage ? possedes(d) : 0, v = t.id && masques.has(t.id);
     if (v) masques.add('d:' + cle);       // masqué avec une version précédente du site
-    L.push({ id: 'd:' + cle, cle, nom: d.titre, art: d.artiste, date: d.date, n: t.n || d.titres || 1, type: d.type === 'album' ? 'album' : 'single', img: d.img || t.img || '', url: t.url || 'https://open.spotify.com/search/' + encodeURIComponent(d.artiste + ' ' + d.titre),
+    L.push({ id: 'd:' + cle, cle, nom: d.titre, art: d.artiste, date: d.date, n: t.n || d.titres || 1, type: d.type === 'album' ? 'album' : 'single', img: d.img || t.img || '',
       rattrapage: !!d.rattrapage, connu: artisteConnu(d), famille: d.rattrapage ? '' : d.famille, pourquoi: d.raison + (n ? ` Tu en as déjà ${pluriel(n, 'titre')}.` : ''), source: d.source });
   }
   return L;
@@ -271,7 +280,7 @@ function affichees() {                    // deux onglets : artistes à découvr
   const voir = $('masques').checked, L = listeDecouv().filter(s => s.connu === (vue === 'connus') && (voir || !masques.has(s.id)));
   return [...L.filter(s => !s.rattrapage), ...L.filter(s => s.rattrapage).slice(0, voir ? 99 : RATTRAPAGE)];
 }
-const ouverts = new Map();                // id -> { ecoute, liste } : ce que l'utilisateur a déplié
+const ouverts = new Map();                // id -> { liste } : ce que l'utilisateur a déplié
 function carte(s) {
   const o = ouverts.get(s.id) || {}, n = s.n;
   const bAj = h('button', { className: 'fort', on: () => clicAjout(bAj, () => titres(s)) }, n === 1 ? 'Ajouter' : `Ajouter les ${n} titres`);
@@ -279,12 +288,7 @@ function carte(s) {
   const extra = h('div', { className: 'large' });
   const basc = k => { ouverts.set(s.id, { ...(ouverts.get(s.id) || {}), [k]: !(ouverts.get(s.id) || {})[k] }); remplir(); };
   const remplir = async () => {
-    const x = ouverts.get(s.id) || {}; bEc.textContent = x.ecoute ? 'Fermer' : 'Écouter'; bTi.textContent = x.liste ? 'Replier' : 'Titres';
-    if (x.ecoute && !extra.querySelector('iframe')) {
-      let id; try { id = await idSpotify(s); } catch (e) { ouverts.set(s.id, { ...ouverts.get(s.id), ecoute: false }); bEc.textContent = 'Écouter'; const m = explique(e); if (m) toast(m); return; }
-      if ((ouverts.get(s.id) || {}).ecoute && !extra.querySelector('iframe')) extra.prepend(h('iframe', { src: `https://open.spotify.com/embed/album/${encodeURIComponent(id)}`, title: `Écouter ${s.nom}`, allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture', loading: 'lazy' }));
-    }
-    if (!x.ecoute) extra.querySelector('iframe')?.remove();
+    const x = ouverts.get(s.id) || {}; bTi.textContent = x.liste ? 'Replier' : 'Titres';
     if (!x.liste) extra.querySelector('.titres')?.remove();
     else if (!extra.querySelector('.titres')) {
       const ul = h('ul', { className: 'titres' }, h('li', {}, 'Chargement…')); extra.append(ul);
@@ -292,17 +296,17 @@ function carte(s) {
       catch (e) { ul.replaceChildren(h('li', {}, explique(e))); }
     }
   };
-  const bEc = h('button', { on: () => basc('ecoute') }), bTi = h('button', { on: () => basc('liste') });
+  const lien = { href: lienAlb(s), target: '_blank', rel: 'noopener', on: e => ouvrirSpotify(e, s) }, bEc = h('a', { ...lien, className: 'bouton', 'aria-label': `Écouter ${s.nom} dans Spotify` }, 'Écouter'), bTi = h('button', { on: () => basc('liste') });
   const coche = h('input', { type: 'checkbox', 'aria-label': `Cocher ${s.nom}`, 'data-id': s.id, on: () => { coches.has(s.id) ? coches.delete(s.id) : coches.set(s.id, s); majLot(); } });
   const el = h('article', { className: cache ? 'masque' : '' },
-    h('a', { className: 'pochette', href: /^https:\/\/open\.spotify\.com\//.test(s.url) ? s.url : '#', target: '_blank', rel: 'noopener', 'aria-label': `Ouvrir ${s.nom} dans Spotify` }, s.img ? h('img', { src: s.img, alt: '', loading: 'lazy' }) : h('div', { className: 'sans' })),
+    h('a', { ...lien, className: 'pochette', 'aria-label': `Ouvrir ${s.nom} dans Spotify` }, s.img ? h('img', { src: s.img, alt: '', loading: 'lazy' }) : h('div', { className: 'sans' })),
     h('h3', { title: s.nom }, s.nom), h('p', { className: 'artiste' }, s.art),
     h('div', { className: 'infos' }, h('p', {}, h('span', { className: 'type ' + genre(s) }, libelle(s)), h('span', { className: 'meta' }, jourCourt(s.date))),
       s.famille && h('p', {}, s.famille), s.pourquoi && h('p', {}, s.pourquoi, s.source && /^https:\/\//.test(s.source.url) ? h('span', {}, ' ', h('a', { href: s.source.url, target: '_blank', rel: 'noopener' }, s.source.nom)) : ''),
       h('p', { className: 'fait', id: 'f-' + s.id })),
     h('div', { className: 'boutons' }, bAj, bEc, n === 1 ? null : bTi, cache && bMasq), extra, !cache && bMasq,
     !cache && h('label', { className: 'coche', title: 'Cocher pour ajouter plusieurs sorties d’un coup' }, coche));
-  if (o.ecoute || o.liste) remplir(); else { bEc.textContent = 'Écouter'; bTi.textContent = 'Titres'; }
+  if (o.liste) remplir(); else bTi.textContent = 'Titres';
   return el;
 }
 const jourCourt = d => { if (!d) return ''; const [y, m, j] = d.split('-').map(Number); return new Date(y, (m || 1) - 1, j || 1).toLocaleDateString('fr-FR', y === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { year: 'numeric' }); };
@@ -337,9 +341,11 @@ function dessiner() {
   while (g.children.length > N.length) g.lastChild.remove();
   statuts(L); majLot();
 }
+const prochainVidage = () => { const A = Date.UTC(2027, 0, 1), d = new Date(), j = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()), P = 14 * JOUR; return new Date(j < A ? A : A + (Math.floor((j - A) / P) + 1) * P).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }); };   // même calendrier que outils/auto.py
 function panneau() {                      // encart « Playlist Nouveautés »
   const N = listeNouv(), c = N && contenu.get(N.id), z = c && c.k ? new Set([...c.trop, ...c.live, ...c.bis].map(x => x.u)).size : 0;
   $('propre').hidden = !z; $('propre').textContent = z > 1 ? `Retirer ${z} doublons ou live` : 'Retirer 1 doublon ou live';
+  $('vidage').textContent = `Elle est vidée un vendredi sur deux. Prochaine fois : ${prochainVidage()}.`;
   $('voirnouv').hidden = !N; if (N) $('voirnouv').href = 'https://open.spotify.com/playlist/' + encodeURIComponent(N.id);
 }
 const resumer = () => { const x = choisies(); $('resume').textContent = x.length ? x.map(p => p.nom).join(', ') : 'Aucune playlist choisie'; $('choix').classList.toggle('vierge', !x.length); };

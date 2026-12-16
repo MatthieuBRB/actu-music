@@ -148,6 +148,13 @@ P = next((p for p in tout("/me/playlists?limit=50") if p["name"] == NOM and p["o
 P = P or sp("/me/playlists", "POST", {"name": NOM, "public": False, "description": "Remplie automatiquement"})
 contenu = [x["item"] for x in tout(f"/playlists/{P['id']}/items?limit=100&fields=next,items(item(uri,name,artists(name)))") if x.get("item")]
 dedans = {t["uri"] for t in contenu}; connus = {cle_titre(t) for t in contenu}
+# la playlist repart de zéro un vendredi sur deux, juste avant les ajouts (même calendrier que dans app.js)
+DEPART, vides = date.fromisoformat(os.environ.get("VIDER_DEPUIS", "2027-01-01")), 0
+echeance = (DEPART + timedelta((date.today() - DEPART).days // 14 * 14)).isoformat()
+if date.today() >= DEPART and E.get("vide", "") < echeance:
+    L = sorted(u for u in dedans if u.startswith(("spotify:track:", "spotify:episode:")))
+    for i in range(0, len(L), 100): sp(f"/playlists/{P['id']}/items", "DELETE", {"items": [{"uri": u} for u in L[i:i + 100]]})
+    vides, dedans, connus = len(L), set(), set(); E["vide"] = echeance; sauver()
 ajoutes = absentes = 0; albums = {v["a"] for v in E["vus"].values()}
 for k, a, x in trouvees:
     r = chercher(a, x)
@@ -175,6 +182,6 @@ if GARDER > 0:
     for v in E["vus"].values():
         if v["d"] < vieux: v["u"] = []
 E["fini"] = date.today().isoformat(); sauver()
-m = f"{len(suivis)} artistes vérifiés, {len(trouvees) - absentes} sorties traitées, {ajoutes} titres ajoutés, {len(otes)} retirés, {absentes} sorties pas encore trouvées sur Spotify, {apple} sorties repérées seulement chez Apple Music."
+m = f"{len(suivis)} artistes vérifiés, {len(trouvees) - absentes} sorties traitées, {vides} titres vidés, {ajoutes} ajoutés, {len(otes)} retirés, {absentes} sorties pas encore trouvées sur Spotify, {apple} sorties repérées seulement chez Apple Music."
 print(m)
 if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(m + "\n")
