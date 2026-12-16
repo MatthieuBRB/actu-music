@@ -11,7 +11,10 @@
    "source": {
     "nom": "Consequence",
     "url": "https://consequence.net/2026/12/justice-grand-theft-auto-6-score-release/"
-   }
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/e79f46f73f256fb9f7dcacc0cc344d1b/500x500-000000-80-0-0.jpg",
+   "titres": 51,
+   "type": "album"
   },
   {
    "artiste": "Alpha Wann",
@@ -22,7 +25,10 @@
    "source": {
     "nom": "Rap2France",
     "url": "https://www.rap2france.com/news/alpha-wann-lache-enfin-du-pain-et-des-jeux-et-un-invite-cache-en-fin-de-tracklist-divise-ses-fans"
-   }
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/daadc60d7043eead5de37d9b2f8881bf/500x500-000000-80-0-0.jpg",
+   "titres": 18,
+   "type": "album"
   },
   {
    "artiste": "Kid Cudi",
@@ -33,14 +39,20 @@
    "source": {
     "nom": "Ratings Game Music",
     "url": "https://ratingsgamemusic.com/2026/12/11/kid-cudi-rager-visions-in-the-night-album-review/"
-   }
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/8b1bd336b5c11a277699f11bc261e23a/500x500-000000-80-0-0.jpg",
+   "titres": 14,
+   "type": "album"
   },
   {
    "artiste": "Danger",
    "titre": "Windblown (Original Game Soundtrack)",
    "date": "2026-12-10",
    "famille": "Jeux vidéo et anime",
-   "raison": "La musique électronique du jeu Windblown, du studio bordelais de Dead Cells. Dans la veine de The Toxic Avenger et Carpenter Brut."
+   "raison": "La musique électronique du jeu Windblown, du studio bordelais de Dead Cells. Dans la veine de The Toxic Avenger et Carpenter Brut.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/f7aa70cb5ffcad425ac05ea218d691ff/500x500-000000-80-0-0.jpg",
+   "titres": 17,
+   "type": "album"
   },
   {
    "artiste": "Josman",
@@ -51,14 +63,20 @@
    "source": {
     "nom": "Rap2France",
     "url": "https://www.rap2france.com/sorties-rap-fr"
-   }
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/0118df486d3372f8286a2c7ed04211a3/500x500-000000-80-0-0.jpg",
+   "titres": 11,
+   "type": "album"
   },
   {
    "artiste": "Zamdane",
    "titre": "RAHMA wa SABR",
    "date": "2026-12-10",
    "famille": "Scène française",
-   "raison": "Un long projet de 32 titres, pour qui aime le rap de Bigflo & Oli et Nekfeu."
+   "raison": "Un long projet de 32 titres, pour qui aime le rap de Bigflo & Oli et Nekfeu.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/daf9f226211f768a49e741e832875937/500x500-000000-80-0-0.jpg",
+   "titres": 32,
+   "type": "album"
   },
   {
    "artiste": "HANABIE.",
@@ -69,70 +87,100 @@
    "source": {
     "nom": "Baware",
     "url": "https://baware.fr/les-sorties-dalbums-du-vendredi-11-decembre-2026/"
-   }
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/3a3d0ca7e7e1151e955d2cba7c1013e4/500x500-000000-80-0-0.jpg",
+   "titres": 11,
+   "type": "album"
   },
   {
    "artiste": "mgk",
    "titre": "06 Cleveland",
    "date": "2026-12-11",
    "famille": "Tu l’écoutes sans le suivre",
-   "raison": "Nouveau single."
+   "raison": "Nouveau single.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/cea9b1be7a56d1a355de3ac3d525b306/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
   },
   {
    "artiste": "Zerb",
    "titre": "Do The Dance",
    "date": "2026-12-11",
    "famille": "Proche de tes artistes",
-   "raison": "House, proche de HUGEL et BUNT."
+   "raison": "House, proche de HUGEL et BUNT.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/a920a0f2cd5d010eed7bb8e19169061c/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
   },
   {
    "artiste": "Mike Williams",
    "titre": "Lose It All",
    "date": "2026-12-11",
    "famille": "Proche de tes artistes",
-   "raison": "Dance, proche de Don Diablo, Martin Garrix et R3HAB."
+   "raison": "Dance, proche de Don Diablo, Martin Garrix et R3HAB.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/0bdd9c9977a5024a9fbce861baeebbfc/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
   },
   {
    "artiste": "MAN WITH A MISSION",
    "titre": "Highlights",
    "date": "2026-12-08",
    "famille": "Proche de tes artistes",
-   "raison": "Rock japonais, proche de ONE OK ROCK."
+   "raison": "Rock japonais, proche de ONE OK ROCK.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/a5ea55be5c23eee70a3dbfdbbddcede5/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
   },
   {
    "artiste": "Normandie",
    "titre": "Black & Blue",
    "date": "2026-12-04",
    "famille": "Proche de tes artistes",
-   "raison": "Rock alternatif, proche de STARSET."
+   "raison": "Rock alternatif, proche de STARSET.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/2d42d0bce772de98083103d7dafc8a9f/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
   },
   {
    "artiste": "Yves V",
    "titre": "Higher",
    "date": "2026-12-04",
    "famille": "Proche de tes artistes",
-   "raison": "C’est l’artiste qui recoupe le plus tes écoutes : Alok, Don Diablo, Martin Garrix."
+   "raison": "C’est l’artiste qui recoupe le plus tes écoutes : Alok, Don Diablo, Martin Garrix.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/55f0469656cd49e673f9efaf61555cbd/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
   },
   {
    "artiste": "Dabin",
    "titre": "die4u",
    "date": "2026-12-04",
    "famille": "Proche de tes artistes",
-   "raison": "Électro mélodique, proche d’ILLENIUM."
+   "raison": "Électro mélodique, proche d’ILLENIUM.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/da17b2417b2ca1cac81bd7cb53e6857e/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
   },
   {
    "artiste": "Pardyalone",
    "titre": "XO",
    "date": "2026-12-04",
    "famille": "Proche de tes artistes",
-   "raison": "EP de six titres, entre rap et rock, proche de NF et mgk."
+   "raison": "EP de six titres, entre rap et rock, proche de NF et mgk.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/244b778a5046c5b8dff5703fb873c429/500x500-000000-80-0-0.jpg",
+   "titres": 6,
+   "type": "ep"
   },
   {
    "artiste": "ATRIP",
    "titre": "PLASTERBOY",
    "date": "2026-12-04",
    "famille": "Proche de tes artistes",
-   "raison": "Album électro de douze titres, proche de Fred again.."
+   "raison": "Album électro de douze titres, proche de Fred again..",
+   "img": "https://cdn-images.dzcdn.net/images/cover/659345bbd0bdc00af0cee7c82336365c/500x500-000000-80-0-0.jpg",
+   "titres": 12,
+   "type": "album"
   },
   {
    "artiste": "Worakls",
@@ -140,7 +188,9 @@
    "date": "2019-03-08",
    "titres": 10,
    "rattrapage": true,
-   "raison": "Électro mélodique jouée avec un vrai orchestre."
+   "raison": "Électro mélodique jouée avec un vrai orchestre.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/8ceb050b84fd7c1617ca0e95cea10537/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Carpenter Brut",
@@ -148,7 +198,9 @@
    "date": "2018-02-23",
    "titres": 8,
    "rattrapage": true,
-   "raison": "Huit titres de synthwave, pensés comme la bande-son d’un film d’horreur des années 80."
+   "raison": "Huit titres de synthwave, pensés comme la bande-son d’un film d’horreur des années 80.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/6e15edae9bcdfb0374b057359f1e7586/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Bring Me The Horizon",
@@ -156,7 +208,9 @@
    "date": "2019-01-25",
    "titres": 13,
    "rattrapage": true,
-   "raison": "Le groupe y mélange rock, pop et électro."
+   "raison": "Le groupe y mélange rock, pop et électro.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/3a69565903e367f0670ad1d42acb22db/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Kavinsky",
@@ -164,7 +218,9 @@
    "date": "2022-03-25",
    "titres": 12,
    "rattrapage": true,
-   "raison": "Son retour, neuf ans après « OutRun »."
+   "raison": "Son retour, neuf ans après « OutRun ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/0395640f5d64827eb0aa50d5ff900077/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "The Toxic Avenger",
@@ -172,7 +228,9 @@
    "date": "2011-05-16",
    "titres": 16,
    "rattrapage": true,
-   "raison": "Son premier album, au son électro plus brut."
+   "raison": "Son premier album, au son électro plus brut.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/639e4f57c9109a3202c1f4d4e0aceaa9/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Stupeflip",
@@ -180,7 +238,9 @@
    "date": "2022-09-16",
    "titres": 17,
    "rattrapage": true,
-   "raison": "Rap, rock et humour absurde, dans l’univers du Crou."
+   "raison": "Rap, rock et humour absurde, dans l’univers du Crou.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/8fc0c4ad2946af57e91a71942b4dcb90/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Fred again..",
@@ -188,7 +248,9 @@
    "date": "2024-09-06",
    "titres": 20,
    "rattrapage": true,
-   "raison": "Dix titres, dix journées, reliés par de courts interludes."
+   "raison": "Dix titres, dix journées, reliés par de courts interludes.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/5651bc10ce0fa4d75df6ad4321afef7c/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "ONE OK ROCK",
@@ -196,7 +258,9 @@
    "date": "2022-09-09",
    "titres": 13,
    "rattrapage": true,
-   "raison": "Du rock de stade, entre japonais et anglais."
+   "raison": "Du rock de stade, entre japonais et anglais.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/4f7347be768e0c53c837995e71b6bd93/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Vitalic",
@@ -204,7 +268,9 @@
    "date": "2005-04-04",
    "titres": 13,
    "rattrapage": true,
-   "raison": "Son premier album, avec « La Rock 01 » et « Poney Part 1 »."
+   "raison": "Son premier album, avec « La Rock 01 » et « Poney Part 1 ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/0ea2e0a630b6ad539fe8b2c0637b1e4b/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Vald",
@@ -212,7 +278,9 @@
    "date": "2022-02-04",
    "titres": 16,
    "rattrapage": true,
-   "raison": "Son album de 2022, seize titres."
+   "raison": "Son album de 2022, seize titres.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c0755944d17141e4c66ad00a9d1a15a8/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Swedish House Mafia",
@@ -220,7 +288,9 @@
    "date": "2022-04-15",
    "titres": 17,
    "rattrapage": true,
-   "raison": "Le premier vrai album studio du trio, avec « Moth to a Flame »."
+   "raison": "Le premier vrai album studio du trio, avec « Moth to a Flame ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/9bd2f0768b8b53cb3338f546526796ec/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Aimer",
@@ -228,7 +298,9 @@
    "date": "2021-04-14",
    "titres": 14,
    "rattrapage": true,
-   "raison": "Aimer a chanté de nombreux génériques d’anime, dont ceux de Fate/stay night."
+   "raison": "Aimer a chanté de nombreux génériques d’anime, dont ceux de Fate/stay night.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/747fdb27c2948e27b111d3abea779599/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "STARSET",
@@ -236,7 +308,9 @@
    "date": "2019-09-13",
    "titres": 13,
    "rattrapage": true,
-   "raison": "Troisième album du groupe, avec « MANIFEST »."
+   "raison": "Troisième album du groupe, avec « MANIFEST ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/fc9ffa679bde54f6cdbd82aada171f13/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Ben Böhmer",
@@ -244,7 +318,9 @@
    "date": "2021-09-24",
    "titres": 11,
    "rattrapage": true,
-   "raison": "House mélodique et planante."
+   "raison": "House mélodique et planante.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/6ca6da475f75cea1995988b7ef1f0a4a/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "NF",
@@ -252,7 +328,9 @@
    "date": "2015-03-31",
    "titres": 12,
    "rattrapage": true,
-   "raison": "Son premier album sous le nom de NF."
+   "raison": "Son premier album sous le nom de NF.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/fa61a26c033ad1b9b5f7f3296cec067c/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "ROSALÍA",
@@ -260,7 +338,9 @@
    "date": "2025-11-07",
    "titres": 15,
    "rattrapage": true,
-   "raison": "Un album très orchestral, chanté dans de nombreuses langues."
+   "raison": "Un album très orchestral, chanté dans de nombreuses langues.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/0dd6cd0e783f1505cd57778953ab77a1/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Sub Focus",
@@ -268,7 +348,9 @@
    "date": "2023-05-12",
    "titres": 14,
    "rattrapage": true,
-   "raison": "Drum and bass, pour changer de la house."
+   "raison": "Drum and bass, pour changer de la house.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/be48ce8eefd815ae8c4e6be73c135a91/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Møme",
@@ -276,7 +358,9 @@
    "date": "2016-11-25",
    "titres": 13,
    "rattrapage": true,
-   "raison": "Électro ensoleillée, avec « Aloha »."
+   "raison": "Électro ensoleillée, avec « Aloha ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/55a3c1b5129abaee4734e1896c54da44/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Eric Prydz",
@@ -284,7 +368,9 @@
    "date": "2016-02-05",
    "titres": 19,
    "rattrapage": true,
-   "raison": "Deux heures de progressive house, dont le morceau-titre."
+   "raison": "Deux heures de progressive house, dont le morceau-titre.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/a4a341dbd560eb950280d18db51dac12/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "League of Legends",
@@ -292,7 +378,9 @@
    "date": "2016-01-14",
    "titres": 11,
    "rattrapage": true,
-   "raison": "Des musiques du jeu remixées par des producteurs électro."
+   "raison": "Des musiques du jeu remixées par des producteurs électro.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/79be30be61442c1d8b0d4da0a706e8ef/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Kendrick Lamar",
@@ -300,7 +388,9 @@
    "date": "2015-03-16",
    "titres": 16,
    "rattrapage": true,
-   "raison": "Rap mêlé de jazz et de funk, avec « Alright »."
+   "raison": "Rap mêlé de jazz et de funk, avec « Alright ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/00dd0da365a94b1829302d6b7fec70e6/500x500-000000-80-0-0.jpg",
+   "type": "album"
   },
   {
    "artiste": "Todiefor",
@@ -308,7 +398,9 @@
    "date": "2026-07-01",
    "titres": 17,
    "rattrapage": true,
-   "raison": "Son album de 2026, dix-sept titres."
+   "raison": "Son album de 2026, dix-sept titres.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/dec19eac499fe94c908a01c1b6245d0e/500x500-000000-80-0-0.jpg",
+   "type": "album"
   }
  ],
  "proposes": []

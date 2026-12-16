@@ -8,5 +8,7 @@ Site statique pour GitHub Pages, sans serveur ni secret. La connexion Spotify (P
 
 `outils/catalogue.py` liste les albums plus anciens des artistes suivis, pour la partie « À rattraper ».
 
+`outils/completer.py` ajoute pochettes et nombre de titres à `decouvertes.json` après chaque réécriture.
+
 `decouvertes.json` contient la sélection hebdomadaire :
 `{"maj":"AAAA-MM-JJ","intro":"…","items":[{"artiste":"","titre":"","famille":"","raison":"","source":{"nom":"","url":"https://…"}}]}`
