@@ -4,5 +4,7 @@ Site personnel : nouveautés des artistes suivis sur Spotify, découvertes de la
 
 Site statique pour GitHub Pages, sans serveur ni secret. La connexion Spotify (PKCE) reste dans le navigateur.
 
+`outils/deezer.py` repère les sorties d’artistes proches à partir d’un profil (jamais déposé ici).
+
 `decouvertes.json` contient la sélection hebdomadaire :
 `{"maj":"AAAA-MM-JJ","intro":"…","items":[{"artiste":"","titre":"","famille":"","raison":"","source":{"nom":"","url":"https://…"}}]}`

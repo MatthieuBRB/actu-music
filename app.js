@@ -122,7 +122,9 @@ function bilan() {
 }
 function fini() { $('barre').hidden = true; dessiner(); etat(bilan()); }
 const genre = s => s.feat ? 'feat' : s.type === 'album' || s.n >= 4 ? 'album' : 'single';
-const libelle = s => s.feat ? `Featuring de ${s.feat.map(f => f.nom).join(', ')}` : s.type === 'album' ? 'Album' : s.n >= 4 ? 'EP' : 'Single';
+/* Émissions de radio et mix publiés comme des albums : visibles, mais jamais ajoutés d'office à la playlist */
+const emission = s => s.n > 3 && /\b(episode|épisode|radio ?show|dj mix|mixed by|yearmix|year mix)\b|\basot \d|\bradio\b.*\d{2,}/i.test(s.nom);
+const libelle = s => emission(s) ? 'Émission ou mix' : s.feat ? `Featuring de ${s.feat.map(f => f.nom).join(', ')}` : s.type === 'album' ? 'Album' : s.n >= 4 ? 'EP' : 'Single';
 function sorties() {
   const parId = new Map();
   for (const a of suivis) for (const s of (cache[a.id] || {}).s || []) if (!parId.has(s.id)) parId.set(s.id, { ...s });
@@ -138,7 +140,6 @@ function sorties() {
 /* ---------- Découvertes : liste préparée chaque semaine, retrouvée sur Spotify ---------- */
 const trouve = lit('trouve', {});
 async function chercherDecouvertes() {
-
   if (!decouv) { try { const r = await fetch('decouvertes.json', { cache: 'no-cache' }); decouv = r.ok ? await r.json() : { items: [] }; } catch { decouv = { items: [] }; } dessiner(); }
   try {
     for (const d of decouv.items) {
@@ -146,7 +147,7 @@ async function chercherDecouvertes() {
       let t = null;
       for (const q of [`album:"${d.titre}" artist:"${d.artiste}"`, `${d.artiste} ${d.titre}`]) {
         const l = ((await api('/search?' + new URLSearchParams({ q, type: 'album', limit: 10 }))).albums || {}).items || [];
-        const a = l.filter(Boolean).find(x => x.artists.some(y => plat(y.name) === plat(d.artiste)) && (plat(x.name) === plat(d.titre) || plat(x.name).startsWith(plat(d.titre) + ' ')));
+        const a = l.filter(Boolean).sort((x, y) => y.total_tracks - x.total_tracks).find(x => x.artists.some(y => plat(y.name) === plat(d.artiste)) && (plat(x.name) === plat(d.titre) || plat(x.name).startsWith(plat(d.titre) + ' ')));
         if (a) { t = allege(a); break; }
       }
       trouve[c] = t; if (t) ecrit('trouve', trouve);
@@ -214,17 +215,18 @@ function toast(t, annuler) {
   b.onclick = async () => { b.disabled = true; clearTimeout(tToast); try { await annuler(); dessiner(); toast('Ajout annulé.'); } catch (e) { toast(explique(e) || 'Annulation impossible.'); } };
   clearTimeout(tToast); tToast = setTimeout(() => { z.hidden = true; }, annuler ? 12000 : 6000);
 }
-/* Mise à jour de la playlist : un titre par sortie affichée, jamais deux fois la même sortie (même si tu retires le titre) */
-let synchro = lit('synchro', {});         // id sortie -> { u: titre, d: date de sortie }
+/* Mise à jour de la playlist : albums et EP en entier, un titre par single, jamais deux fois la même sortie (même si tu la retires) */
+let synchro = lit('synchro', {});         // id sortie -> { u: [titres], d: date de sortie }
+const dejaMis = s => { if (emission(s)) return true; const x = synchro[s.id]; return !!x && (Array.isArray(x.u) || genre(s) !== 'album'); };   // avant, un album n'apportait qu'un titre : à compléter
 async function majNouveautes(discret) {
   const b = $('tout'); if (b.disabled) return; b.disabled = true; b.textContent = 'Mise à jour…';
   const fait = [], neufs = []; let souci = '', otes = 0;
   try {
-    const L = affichees().filter(s => !synchro[s.id]), p = await listeNouveautes();
-    for (const s of L) { try { const t = await titres(s); if (t[0]) neufs.push({ s, u: t[0].uri }); } catch (e) { souci = explique(e); break; } }
-    if (neufs.length) { fait.push(...await ajouter([p], neufs.map(x => x.u))); for (const { s, u } of neufs) synchro[s.id] = { u, d: s.date }; ecrit('synchro', synchro); }
+    const L = affichees().filter(s => !dejaMis(s)), p = await listeNouveautes();
+    for (const s of L) { try { const t = await titres(s); if (t.length) neufs.push({ s, u: (genre(s) === 'single' ? t.slice(0, 1) : t).map(x => x.uri) }); } catch (e) { souci = explique(e); break; } }
+    if (neufs.length) { fait.push(...await ajouter([p], neufs.flatMap(x => x.u))); for (const { s, u } of neufs) synchro[s.id] = { u, d: s.date }; ecrit('synchro', synchro); }
     if ($('menage').checked) {
-      const lim = isoJour(new Date(Date.now() - 30 * JOUR)), set = await dedans(p), vieux = Object.values(synchro).filter(x => x.d < lim && set.has(x.u)).map(x => x.u);
+      const lim = isoJour(new Date(Date.now() - 30 * JOUR)), set = await dedans(p), vieux = [...new Set(Object.values(synchro).filter(x => x.d < lim).flatMap(x => x.u))].filter(u => set.has(u));
       for (let i = 0; i < vieux.length; i += 100) { await retirer([{ p, uris: vieux.slice(i, i + 100) }]); otes += vieux.slice(i, i + 100).length; }
     }
   } catch (e) { souci = explique(e) || souci; }
@@ -297,8 +299,8 @@ function dessiner() {
   L.forEach(s => majFait(s.id));
 }
 function libelleTout(L = affichees()) {
-  const b = $('tout'), k = L.filter(s => !synchro[s.id]).length; if (b.disabled) return;
-  b.textContent = 'Mettre à jour'; $('reste').textContent = k ? `${pluriel(k, 'sortie')} affichée${k > 1 ? 's' : ''} pas encore dedans. Un titre de chaque sera ajouté.` : 'Toutes les sorties affichées y sont déjà.';
+  const b = $('tout'), A = L.filter(s => !dejaMis(s)), k = A.length, n = A.reduce((t, s) => t + (genre(s) === 'album' ? s.n : 1), 0); if (b.disabled) return;
+  b.textContent = 'Mettre à jour'; $('reste').textContent = k ? `${pluriel(k, 'sortie')} à ajouter, soit environ ${pluriel(n, 'titre')} : albums et EP en entier, un titre par single.` : 'Toutes les sorties affichées y sont déjà.';
 }
 const resumer = () => { const x = choisies(); $('resume').textContent = x.length ? x.map(p => p.nom).join(', ') : 'Aucune playlist choisie'; $('choix').classList.toggle('vierge', !x.length); };
 function dessinerListes() {

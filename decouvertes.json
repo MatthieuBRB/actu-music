@@ -1,1 +1,138 @@
-{"maj":null,"intro":"","items":[]}
+{
+ "maj": "2026-12-16",
+ "intro": "Sélection du 16 décembre, d’après ton profil musical. Prochaine mise à jour vendredi.",
+ "items": [
+  {
+   "artiste": "Justice",
+   "titre": "Grand Theft Auto VI: Original Score",
+   "date": "2026-12-11",
+   "famille": "Jeux vidéo et anime",
+   "raison": "La bande originale de GTA VI par Justice : une cinquantaine de titres, avec Gesaffelstein, Tame Impala ou The Weeknd. Pour toi qui écoutes Daft Punk et The Toxic Avenger.",
+   "source": {
+    "nom": "Consequence",
+    "url": "https://consequence.net/2026/12/justice-grand-theft-auto-6-score-release/"
+   }
+  },
+  {
+   "artiste": "Alpha Wann",
+   "titre": "DU PAIN ET DES JEUX",
+   "date": "2026-12-10",
+   "famille": "Scène française",
+   "raison": "Son deuxième album studio, huit ans après « Une main lave l’autre ». Nekfeu apparaît sur « Répondeur ».",
+   "source": {
+    "nom": "Rap2France",
+    "url": "https://www.rap2france.com/news/alpha-wann-lache-enfin-du-pain-et-des-jeux-et-un-invite-cache-en-fin-de-tracklist-divise-ses-fans"
+   }
+  },
+  {
+   "artiste": "Kid Cudi",
+   "titre": "VISIONS IN THE NIGHT",
+   "date": "2026-12-11",
+   "famille": "Saluée par la critique",
+   "raison": "Il laisse le rap de côté pour un premier album dance, presque sans voix, sous le nom de RAGER. Noté 4 sur 5 par Ratings Game Music.",
+   "source": {
+    "nom": "Ratings Game Music",
+    "url": "https://ratingsgamemusic.com/2026/12/11/kid-cudi-rager-visions-in-the-night-album-review/"
+   }
+  },
+  {
+   "artiste": "Danger",
+   "titre": "Windblown (Original Game Soundtrack)",
+   "date": "2026-12-10",
+   "famille": "Jeux vidéo et anime",
+   "raison": "La musique électronique du jeu Windblown, du studio bordelais de Dead Cells. Dans la veine de The Toxic Avenger et Carpenter Brut."
+  },
+  {
+   "artiste": "Josman",
+   "titre": "MEMENTO MORI",
+   "date": "2026-12-12",
+   "famille": "Scène française",
+   "raison": "Onze titres de rap français, mis en avant comme projet de la semaine par Rap2France.",
+   "source": {
+    "nom": "Rap2France",
+    "url": "https://www.rap2france.com/sorties-rap-fr"
+   }
+  },
+  {
+   "artiste": "Zamdane",
+   "titre": "RAHMA wa SABR",
+   "date": "2026-12-10",
+   "famille": "Scène française",
+   "raison": "Un long projet de 32 titres, pour qui aime le rap de Bigflo & Oli et Nekfeu."
+  },
+  {
+   "artiste": "HANABIE.",
+   "titre": "UMAMI",
+   "date": "2026-12-11",
+   "famille": "Jeux vidéo et anime",
+   "raison": "Album de metal japonais de onze titres, dans la veine de BABYMETAL.",
+   "source": {
+    "nom": "Baware",
+    "url": "https://baware.fr/les-sorties-dalbums-du-vendredi-11-decembre-2026/"
+   }
+  },
+  {
+   "artiste": "mgk",
+   "titre": "06 Cleveland",
+   "date": "2026-12-11",
+   "famille": "Tu l’écoutes sans le suivre",
+   "raison": "Nouveau single."
+  },
+  {
+   "artiste": "Zerb",
+   "titre": "Do The Dance",
+   "date": "2026-12-11",
+   "famille": "Proche de tes artistes",
+   "raison": "House, proche de HUGEL et BUNT."
+  },
+  {
+   "artiste": "Mike Williams",
+   "titre": "Lose It All",
+   "date": "2026-12-11",
+   "famille": "Proche de tes artistes",
+   "raison": "Dance, proche de Don Diablo, Martin Garrix et R3HAB."
+  },
+  {
+   "artiste": "MAN WITH A MISSION",
+   "titre": "Highlights",
+   "date": "2026-12-08",
+   "famille": "Proche de tes artistes",
+   "raison": "Rock japonais, proche de ONE OK ROCK."
+  },
+  {
+   "artiste": "Normandie",
+   "titre": "Black & Blue",
+   "date": "2026-12-04",
+   "famille": "Proche de tes artistes",
+   "raison": "Rock alternatif, proche de STARSET."
+  },
+  {
+   "artiste": "Yves V",
+   "titre": "Higher",
+   "date": "2026-12-04",
+   "famille": "Proche de tes artistes",
+   "raison": "C’est l’artiste qui recoupe le plus tes écoutes : Alok, Don Diablo, Martin Garrix."
+  },
+  {
+   "artiste": "Dabin",
+   "titre": "die4u",
+   "date": "2026-12-04",
+   "famille": "Proche de tes artistes",
+   "raison": "Électro mélodique, proche d’ILLENIUM."
+  },
+  {
+   "artiste": "Pardyalone",
+   "titre": "XO",
+   "date": "2026-12-04",
+   "famille": "Proche de tes artistes",
+   "raison": "EP de six titres, entre rap et rock, proche de NF et mgk."
+  },
+  {
+   "artiste": "ATRIP",
+   "titre": "PLASTERBOY",
+   "date": "2026-12-04",
+   "famille": "Proche de tes artistes",
+   "raison": "Album électro de douze titres, proche de Fred again.."
+  }
+ ]
+}
