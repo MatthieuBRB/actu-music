@@ -1,5 +1,5 @@
 """Remplit la playlist « Nouveautés » sans ouvrir le site. Lancé chaque vendredi par .github/workflows/nouveautes.yml.
-Variables : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN (secrets GitHub), GARDER_JOURS (facultatif).
+Variables : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN (secrets GitHub), GARDER_JOURS (14 par défaut).
 Les sorties sont repérées sur Deezer et Apple Music (sans clé), puis retrouvées sur Spotify, où l'identifiant de l'artiste
 suivi est contrôlé : un homonyme ne peut donc rien ajouter. Albums et EP en entier, un titre par single,
 sans version live ni doublon (même titre et même artiste principal, même avec un autre identifiant).
@@ -11,7 +11,7 @@ from threading import Lock
 
 ID, SECRET, CLE = (os.environ.get(k, "").strip() for k in ("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"))
 ETAT, NOM, JOURS = os.environ.get("ETAT", "etat/etat.json"), "Nouveautés", 10
-GARDER = int(os.environ.get("GARDER_JOURS") or 0)
+GARDER = int(os.environ.get("GARDER_JOURS") or 14)
 SP, ACC, DZ = (os.environ.get(k, v) for k, v in (("URL_SPOTIFY", "https://api.spotify.com/v1"), ("URL_COMPTE", "https://accounts.spotify.com/api/token"), ("URL_DEEZER", "https://api.deezer.com/")))
 MIX = re.compile(r"\b(episode|épisode|radio ?show|dj mix|mixed by|yearmix|year mix)\b|\basot \d|\bradio\b.*\d{2,}", re.I)
 LIVE = [re.compile(x, re.I) for x in (r"[(\[]\s*live\b", r"\blive\s*[)\]]", r"\s[-–—:|]\s*live\b(?!\s+(your|my|for|forever|and|it|like|a|the|to|life)\b)", r"\blive\s+(at|from|à|au|aux|sessions?|version|acoustic|acoustique|album|edition|recording|performance|performed|(19|20)\d{2})\b", r"\blive\s+on\s+(kexp|bbc|tour|stage|fip|tv)\b", r"\b(en|in)\s+concert\b|\bunplugged\b")]
@@ -43,9 +43,6 @@ def sauver():
     os.makedirs(os.path.dirname(ETAT) or ".", exist_ok=True); lim = (date.today() - timedelta(400)).isoformat()
     E["vus"] = {k: v for k, v in E["vus"].items() if v["d"] >= lim}; json.dump(E, open(ETAT, "w", encoding="utf-8"))
 
-if os.environ.get("RATTRAPAGE") and E.get("fini", "") >= (date.today() - timedelta((date.today().weekday() - 4) % 7)).isoformat():   # depuis vendredi
-    print("Déjà fait cette semaine."); sys.exit(0)
-
 # --- connexion ; si Spotify remplace la clé, la nouvelle est gardée chiffrée avec le Client secret
 def chiffre(texte, sens):
     return subprocess.run(["openssl", "enc", sens, "-aes-256-cbc", "-pbkdf2", "-a", "-A", "-pass", "env:SPOTIFY_CLIENT_SECRET"], input=texte, capture_output=True, text=True, check=True).stdout
@@ -76,6 +73,20 @@ def tout(u, lire=lambda x: x):
     L = []
     while u: p = lire(sp(u)); L += [x for x in p["items"] if x]; u = p.get("next")
     return L
+
+# --- la playlist : chaque titre y reste GARDER jours après son ajout, quelle que soit la façon dont il est arrivé
+moi = sp("/me")["id"]
+P = next((p for p in tout("/me/playlists?limit=50") if p["name"] == NOM and p["owner"]["id"] == moi), None)
+P = P or sp("/me/playlists", "POST", {"name": NOM, "public": False, "description": "Remplie automatiquement"})
+contenu = [x for x in tout(f"/playlists/{P['id']}/items?limit=100&fields=next,items(added_at,item(uri,name,artists(name)))") if x.get("item")]
+limite, dernier = (date.today() - timedelta(GARDER)).isoformat(), {}
+for x in contenu: dernier[x["item"]["uri"]] = max(dernier.get(x["item"]["uri"], ""), (x.get("added_at") or "9999")[:10])
+otes = [u for u, d in dernier.items() if d <= limite and u.startswith(("spotify:track:", "spotify:episode:"))]
+for i in range(0, len(otes), 100): sp(f"/playlists/{P['id']}/items", "DELETE", {"items": [{"uri": u} for u in otes[i:i + 100]]})
+contenu = [x["item"] for x in contenu if x["item"]["uri"] not in set(otes)]
+dedans = {t["uri"] for t in contenu}; connus = {cle_titre(t) for t in contenu}
+if os.environ.get("RATTRAPAGE") and E.get("fini", "") >= (date.today() - timedelta((date.today().weekday() - 4) % 7)).isoformat():   # depuis vendredi
+    print(f"Recherche déjà faite cette semaine, {len(otes)} titres retirés."); sys.exit(0)
 
 # --- sorties récentes des artistes suivis, d'après Deezer
 verrou, prochain = Lock(), [0.0]
@@ -143,18 +154,6 @@ def chercher(a, x):
             T = [t for t in tout(f"/albums/{y['id']}/tracks?limit=50") if a["id"] in [z["id"] for z in t["artists"]]]
             if T: return y, T, True
     return None
-moi = sp("/me")["id"]
-P = next((p for p in tout("/me/playlists?limit=50") if p["name"] == NOM and p["owner"]["id"] == moi), None)
-P = P or sp("/me/playlists", "POST", {"name": NOM, "public": False, "description": "Remplie automatiquement"})
-contenu = [x["item"] for x in tout(f"/playlists/{P['id']}/items?limit=100&fields=next,items(item(uri,name,artists(name)))") if x.get("item")]
-dedans = {t["uri"] for t in contenu}; connus = {cle_titre(t) for t in contenu}
-# la playlist repart de zéro un vendredi sur deux, juste avant les ajouts (même calendrier que dans app.js)
-DEPART, vides = date.fromisoformat(os.environ.get("VIDER_DEPUIS", "2027-01-01")), 0
-echeance = (DEPART + timedelta((date.today() - DEPART).days // 14 * 14)).isoformat()
-if date.today() >= DEPART and E.get("vide", "") < echeance:
-    L = sorted(u for u in dedans if u.startswith(("spotify:track:", "spotify:episode:")))
-    for i in range(0, len(L), 100): sp(f"/playlists/{P['id']}/items", "DELETE", {"items": [{"uri": u} for u in L[i:i + 100]]})
-    vides, dedans, connus = len(L), set(), set(); E["vide"] = echeance; sauver()
 ajoutes = absentes = 0; albums = {v["a"] for v in E["vus"].values()}
 for k, a, x in trouvees:
     r = chercher(a, x)
@@ -173,15 +172,7 @@ for k, a, x in trouvees:
     else: E["vus"][k] = {"a": y["id"], "d": x["release_date"], "u": []}
     sauver()
 
-# --- ménage facultatif : seulement ce que ce programme a ajouté
-otes = []
-if GARDER > 0:
-    vieux = (date.today() - timedelta(GARDER)).isoformat()
-    otes = list(dict.fromkeys(u for v in E["vus"].values() if v["d"] < vieux for u in v["u"] if u in dedans))
-    for i in range(0, len(otes), 100): sp(f"/playlists/{P['id']}/items", "DELETE", {"items": [{"uri": u} for u in otes[i:i + 100]]})
-    for v in E["vus"].values():
-        if v["d"] < vieux: v["u"] = []
 E["fini"] = date.today().isoformat(); sauver()
-m = f"{len(suivis)} artistes vérifiés, {len(trouvees) - absentes} sorties traitées, {vides} titres vidés, {ajoutes} ajoutés, {len(otes)} retirés, {absentes} sorties pas encore trouvées sur Spotify, {apple} sorties repérées seulement chez Apple Music."
+m = f"{len(suivis)} artistes vérifiés, {len(trouvees) - absentes} sorties traitées, {ajoutes} titres ajoutés, {len(otes)} retirés, {absentes} sorties pas encore trouvées sur Spotify, {apple} sorties repérées seulement chez Apple Music."
 print(m)
 if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(m + "\n")

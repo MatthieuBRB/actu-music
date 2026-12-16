@@ -341,11 +341,9 @@ function dessiner() {
   while (g.children.length > N.length) g.lastChild.remove();
   statuts(L); majLot();
 }
-const prochainVidage = () => { const A = Date.UTC(2027, 0, 1), d = new Date(), j = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()), P = 14 * JOUR; return new Date(j < A ? A : A + (Math.floor((j - A) / P) + 1) * P).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }); };   // même calendrier que outils/auto.py
 function panneau() {                      // encart « Playlist Nouveautés »
   const N = listeNouv(), c = N && contenu.get(N.id), z = c && c.k ? new Set([...c.trop, ...c.live, ...c.bis].map(x => x.u)).size : 0;
   $('propre').hidden = !z; $('propre').textContent = z > 1 ? `Retirer ${z} doublons ou live` : 'Retirer 1 doublon ou live';
-  $('vidage').textContent = `Elle est vidée un vendredi sur deux. Prochaine fois : ${prochainVidage()}.`;
   $('voirnouv').hidden = !N; if (N) $('voirnouv').href = 'https://open.spotify.com/playlist/' + encodeURIComponent(N.id);
 }
 const resumer = () => { const x = choisies(); $('resume').textContent = x.length ? x.map(p => p.nom).join(', ') : 'Aucune playlist choisie'; $('choix').classList.toggle('vierge', !x.length); };

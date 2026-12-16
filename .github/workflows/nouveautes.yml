@@ -2,7 +2,7 @@ name: Playlist Nouveautés
 on:
   schedule:
     - cron: "23 5 * * 5"   # chaque vendredi, 6 h 23 en hiver et 7 h 23 en été à Paris
-    - cron: "23 7 * * 2,6"   # samedi et mardi : seulement si le vendredi a échoué ; sinon, garde le cache en vie (GitHub l'efface après 7 jours)
+    - cron: "23 7 * * 2,6"   # samedi et mardi : retire les titres de plus de 14 jours ; ne cherche les sorties que si le vendredi a échoué
   workflow_dispatch:
 permissions:
   contents: read
