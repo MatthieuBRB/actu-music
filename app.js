@@ -194,7 +194,7 @@ async function retirer(fait) {
 const choisies = () => { const c = new Set(lit('cibles', [])); return listes.filter(p => c.has(p.id)); };
 const pluriel = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
 async function clicAjout(bouton, quoi, sortie, cibles = choisies()) {
-  if (!cibles.length) { $('choix').open = true; $('choix').scrollIntoView({ block: 'nearest' }); toast('Choisis d’abord une ou plusieurs playlists en haut de la page.'); return; }
+  if (!cibles.length) { $('choix').open = true; $('choix').scrollIntoView({ block: 'nearest' }); toast('Choisis d’abord une ou plusieurs playlists dans « Ajouter à ».'); return; }
   const avant = bouton.textContent; bouton.disabled = true; bouton.textContent = 'Ajout…';
   const marquer = fait => { if (sortie && fait.length) { const s = sortie; faits[s.id] = [...new Set([...(faits[s.id] || []), ...fait.map(f => f.p.nom)])]; ecrit('faits', faits); } };
   try {
@@ -250,7 +250,7 @@ const ouverts = new Map();                // id -> { ecoute, liste } : ce que l'
 function carte(s) {
   const o = ouverts.get(s.id) || {}, n = s.feat ? null : s.n;
   const bAj = h('button', { className: 'fort', on: () => clicAjout(bAj, async () => (await titres(s)).map(t => t.uri), s) }, n === null ? 'Ajouter le titre' : n === 1 ? 'Ajouter' : `Ajouter les ${n} titres`);
-  const bMasq = h('button', { 'aria-label': `Masquer ${s.nom}`, on: () => { masques.has(s.id) ? masques.delete(s.id) : masques.add(s.id); ecrit('masques', [...masques].slice(-3000)); dessiner(); } }, masques.has(s.id) ? 'Réafficher' : 'Masquer');
+  const cache = masques.has(s.id), bMasq = h('button', { className: cache ? '' : 'croix', title: cache ? '' : 'Masquer', 'aria-label': `${cache ? 'Réafficher' : 'Masquer'} ${s.nom}`, on: () => { cache ? masques.delete(s.id) : masques.add(s.id); ecrit('masques', [...masques].slice(-3000)); dessiner(); } }, cache ? 'Réafficher' : '×');
   const extra = h('div', { className: 'large' });
   const basc = k => { ouverts.set(s.id, { ...(ouverts.get(s.id) || {}), [k]: !(ouverts.get(s.id) || {})[k] }); remplir(); };
   const remplir = async () => {
@@ -265,11 +265,13 @@ function carte(s) {
     }
   };
   const bEc = h('button', { on: () => basc('ecoute') }), bTi = h('button', { on: () => basc('liste') });
-  const el = h('article', { className: masques.has(s.id) ? 'masque' : '' },
-    h('a', { href: /^https:\/\/open\.spotify\.com\//.test(s.url) ? s.url : '#', target: '_blank', rel: 'noopener', 'aria-label': `Ouvrir ${s.nom} dans Spotify` }, s.img ? h('img', { src: s.img, alt: '', loading: 'lazy' }) : h('div', { className: 'sans' })),
-    h('div', {}, h('h3', {}, s.nom), h('p', {}, s.art), h('p', { className: 'meta' }, [s.famille, libelle(s), jourCourt(s.date)].filter(Boolean).join(' · ')),
-      s.pourquoi && h('p', {}, s.pourquoi, s.source && /^https:\/\//.test(s.source.url) ? h('span', {}, ' ', h('a', { href: s.source.url, target: '_blank', rel: 'noopener' }, s.source.nom)) : ''),
-      h('p', { className: 'fait', id: 'f-' + s.id }), h('div', { className: 'boutons' }, bAj, bEc, n === 1 ? null : bTi, bMasq)), extra);
+  const el = h('article', { className: cache ? 'masque' : '' },
+    h('a', { className: 'pochette', href: /^https:\/\/open\.spotify\.com\//.test(s.url) ? s.url : '#', target: '_blank', rel: 'noopener', 'aria-label': `Ouvrir ${s.nom} dans Spotify` }, s.img ? h('img', { src: s.img, alt: '', loading: 'lazy' }) : h('div', { className: 'sans' })),
+    h('h3', { title: s.nom }, s.nom), h('p', { className: 'artiste' }, s.art),
+    h('div', { className: 'infos' }, h('p', {}, h('span', { className: 'type ' + genre(s) }, libelle(s)), h('span', { className: 'meta' }, jourCourt(s.date))),
+      s.famille && h('p', {}, s.famille), s.pourquoi && h('p', {}, s.pourquoi, s.source && /^https:\/\//.test(s.source.url) ? h('span', {}, ' ', h('a', { href: s.source.url, target: '_blank', rel: 'noopener' }, s.source.nom)) : ''),
+      h('p', { className: 'fait', id: 'f-' + s.id })),
+    h('div', { className: 'boutons' }, bAj, bEc, n === 1 ? null : bTi, cache && bMasq), extra, !cache && bMasq);
   if (o.ecoute || o.liste) remplir(); else { bEc.textContent = 'Écouter'; bTi.textContent = 'Titres'; }
   return el;
 }
@@ -294,11 +296,14 @@ function dessiner() {
   while (g.children.length > N.length) g.lastChild.remove();
   L.forEach(s => majFait(s.id));
 }
-function libelleTout(L = affichees()) { const b = $('tout'); if (!b.disabled) { const k = L.filter(s => !synchro[s.id]).length; b.textContent = `Mettre à jour « ${NOM_LISTE} »${k ? ` (${k})` : ''}`; } b.hidden = !L.length; }
+function libelleTout(L = affichees()) {
+  const b = $('tout'), k = L.filter(s => !synchro[s.id]).length; if (b.disabled) return;
+  b.textContent = 'Mettre à jour'; $('reste').textContent = k ? `${pluriel(k, 'sortie')} affichée${k > 1 ? 's' : ''} pas encore dedans. Un titre de chaque sera ajouté.` : 'Toutes les sorties affichées y sont déjà.';
+}
+const resumer = () => { const x = choisies(); $('resume').textContent = x.length ? x.map(p => p.nom).join(', ') : 'Aucune playlist choisie'; $('choix').classList.toggle('vierge', !x.length); };
 function dessinerListes() {
-  const q = plat($('cherche').value), c = new Set(lit('cibles', [])), ch = choisies();
-  $('resume').textContent = ch.length ? `Ajouter à : ${ch.map(p => p.nom).join(', ')}` : 'Choisis les playlists où ajouter tes titres';
-  $('listes').replaceChildren(...listes.filter(p => !q || plat(p.nom).includes(q)).sort((a, b) => c.has(b.id) - c.has(a.id)).map(p => h('button', { 'aria-pressed': String(c.has(p.id)), on: ev => { const s = new Set(lit('cibles', [])); s.has(p.id) ? s.delete(p.id) : s.add(p.id); ecrit('cibles', [...s]); ev.currentTarget.setAttribute('aria-pressed', String(s.has(p.id))); const x = choisies(); $('resume').textContent = x.length ? `Ajouter à : ${x.map(y => y.nom).join(', ')}` : 'Choisis les playlists où ajouter tes titres'; } }, p.nom)));
+  const q = plat($('cherche').value), c = new Set(lit('cibles', [])); resumer();
+  $('listes').replaceChildren(...listes.filter(p => !q || plat(p.nom).includes(q)).sort((a, b) => c.has(b.id) - c.has(a.id)).map(p => h('button', { 'aria-pressed': String(c.has(p.id)), on: ev => { const s = new Set(lit('cibles', [])); s.has(p.id) ? s.delete(p.id) : s.add(p.id); ecrit('cibles', [...s]); ev.currentTarget.setAttribute('aria-pressed', String(s.has(p.id))); resumer(); } }, p.nom)));
 }
 async function copier(t, b) { const a = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copié'; } catch { const z = h('textarea', { value: t }); document.body.append(z); z.select(); b.textContent = document.execCommand('copy') ? 'Copié' : 'Échec de la copie'; z.remove(); } setTimeout(() => { b.textContent = a; }, 2500); }
 async function copierProfil(b) {
@@ -328,7 +333,7 @@ async function ouvrir(force = false) {
   dessiner(); chercherDecouvertes(); await balayer(force);
   if ($('auto').checked && vue === 'suivis' && !$('appli').hidden) majNouveautes(true);
 }
-$('redir').textContent = REDIR;
+$('redir').textContent = REDIR; $('choix').open = matchMedia('(min-width:900px)').matches;
 $('copredir').onclick = e => copier(REDIR, e.currentTarget);
 $('okcid').onclick = () => { const v = $('cid').value.trim(); if (!/^[0-9a-f]{32}$/i.test(v)) { $('errcid').textContent = 'Un Client ID compte 32 caractères, des chiffres et des lettres de a à f. Vérifie la copie.'; return; } $('errcid').textContent = ''; ecrit('cid', v); montrer('connexion'); };
 $('entrer').onclick = () => connecter(); $('autrecid').onclick = () => { $('cid').value = lit('cid', ''); montrer('reglage'); };
