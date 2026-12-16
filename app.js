@@ -11,6 +11,14 @@ const ecrit = (k, v) => { try { v === null ? localStorage.removeItem('nv.' + k) 
 const dort = ms => new Promise(r => setTimeout(r, ms));
 const h = (t, p = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(p)) if (k === 'on') e.addEventListener('click', v); else if (k in e) e[k] = v; else e.setAttribute(k, v); e.append(...c.filter(x => x !== null && x !== undefined && x !== false)); return e; };
 const plat = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s*[([].*?[)\]]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+/* Versions live : « (Live at…) », « - Live », « … Live 25 », « Live Session », « en concert », « Unplugged ». Pas « Live Forever » ni « Long Live ». */
+const LIVE = [/[([]\s*live\b/i, /\blive\s*[)\]]/i, /\s[-–—:|]\s*live\b(?!\s+(your|my|for|forever|and|it|like|a|the|to|life)\b)/i, /\blive\s+(at|from|à|au|aux|sessions?|version|acoustic|acoustique|album|edition|recording|performance|performed|(19|20)\d{2})\b/i, /\blive\s+on\s+(kexp|bbc|tour|stage|fip|tv)\b/i, /\b(en|in)\s+concert\b|\bunplugged\b/i, /(?<!\b(i|we|you|they|to|long|that|people|never|lets|let|gonna|us|me|who|cannot|can.?t|don.?t|and|or|how|where|why|still|must|will|ll|wanna))\s+live(\s+\d{2,4})?\s*$/i];
+const live = t => LIVE.some(x => x.test(String(t || '')));
+/* Un même morceau a souvent plusieurs identifiants Spotify (single, album, version explicite) : on compare titre et artiste principal */
+const net = x => String(x || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() || String(x || '').trim();
+const MEME = '(?:explicit|clean|radio edit|original mix|original version|album version|single version)';
+const BANAL = /^(intro|outro|interlude|prelude|skit|introduction|interlude \d+|untitled)$/;   // des morceaux différents portent ces titres : jamais des doublons
+const cleTitre = (nom, art) => { const n = net(String(nom).replace(/\s*[([](?:feat|ft|featuring|with|avec)\b[^)\]]*[)\]]/gi, '').replace(/\s+(?:feat|ft|featuring)\b\.?\s.*$/i, '').replace(new RegExp(`\\s*[([]${MEME}[)\\]]|\\s+-\\s+${MEME}\\s*$`, 'gi'), '')); return BANAL.test(n) ? '' : n + '|' + net(art); };
 const isoJour = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const etat = t => { $('etat').textContent = t; };
 
@@ -94,11 +102,11 @@ function explique(e) {
 /* ---------- Sorties des artistes suivis ---------- */
 let cache = lit('cache', {});            // id artiste -> { t, tf, s: [sorties], f: [featurings] }
 const faits = lit('faits', {}), masques = new Set(lit('masques', []));
-const allege = a => ({ id: a.id, nom: a.name, art: a.artists.map(x => x.name).join(', '), aid: a.artists[0].id, date: a.release_date, n: a.total_tracks, type: a.album_type, img: ((a.images || []).find(i => i.width && i.width <= 320) || (a.images || [])[0] || {}).url || '', url: (a.external_urls || {}).spotify || 'https://open.spotify.com/album/' + a.id });
-const recente = a => a && a.release_date_precision === 'day' && a.release_date >= isoJour(new Date(Date.now() - 61 * JOUR)) && a.release_date <= isoJour(new Date(Date.now() + JOUR));
+const allege = a => ({ id: a.id, nom: a.name, art: a.artists.map(x => x.name).join(', '), aid: a.artists[0].id, aids: a.artists.map(x => x.id), date: a.release_date, n: a.total_tracks, type: a.album_type, img: ((a.images || []).find(i => i.width && i.width <= 320) || (a.images || [])[0] || {}).url || '', url: (a.external_urls || {}).spotify || 'https://open.spotify.com/album/' + a.id });
+const recente = a => a && !live(a.name) && a.release_date_precision === 'day' && a.release_date >= isoJour(new Date(Date.now() - 61 * JOUR)) && a.release_date <= isoJour(new Date(Date.now() + JOUR));
 async function balayer(force) {
   const n = ++balayage, now = Date.now(), vu = (a, k) => (cache[a.id] || {})[k] || 0;
-  const A = suivis.filter(a => now - vu(a, 't') > (force ? 36e5 : 2 * JOUR)).sort((a, b) => vu(a, 't') - vu(b, 't'));
+  const A = suivis.filter(a => now - vu(a, 't') > (force ? 36e5 : 6 * JOUR)).sort((a, b) => vu(a, 't') - vu(b, 't'));
   const F = suivis.filter(a => now - vu(a, 'tf') > 7 * JOUR).sort((a, b) => vu(a, 'tf') - vu(b, 'tf'));
   const total = A.length + F.length; let k = 0;
   const lire = async (a, g) => (await fond(`/artists/${a.id}/albums?include_groups=${g}&limit=10`)).items.filter(Boolean);
@@ -123,8 +131,10 @@ async function balayer(force) {
 }
 function bilan() {
   if (!suivis.length) return 'Tu ne suis encore aucun artiste sur Spotify.';
-  const t = suivis.map(a => (cache[a.id] || {}).t || 0), fait = t.filter(Boolean).length;
-  return fait < suivis.length ? `${fait} artistes vérifiés sur ${suivis.length}, la suite à ta prochaine visite.` : `${suivis.length} artistes suivis, tous vérifiés depuis ${new Date(Math.min(...t)).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}.`;
+  const min = isoJour(new Date(Date.now() - 7 * JOUR)), L = sorties().filter(s => s.date >= min && s.date <= isoJour(new Date())), A = new Set();
+  for (const s of L) if (s.feat) s.feat.forEach(f => A.add(f.id)); else (s.aids || [s.aid]).filter(i => suivis.some(a => a.id === i)).forEach(i => A.add(i));
+  const faits7 = suivis.filter(a => (cache[a.id] || {}).t > Date.now() - 7 * JOUR).length;
+  return `Ces 7 derniers jours : ${pluriel(L.length, 'sortie')} chez ${pluriel(A.size, 'artiste')} que tu suis.` + (faits7 < suivis.length ? ` Vérification complémentaire sur Spotify : ${faits7} artistes sur ${suivis.length}.` : '');
 }
 function fini() { $('barre').hidden = true; dessiner(); etat(bilan()); }
 const genre = s => s.feat ? 'feat' : s.type === 'album' || s.n >= 4 ? 'album' : 'single';
@@ -132,14 +142,18 @@ const genre = s => s.feat ? 'feat' : s.type === 'album' || s.n >= 4 ? 'album' : 
 const emission = s => s.n > 3 && /\b(episode|épisode|radio ?show|dj mix|mixed by|yearmix|year mix)\b|\basot \d|\bradio\b.*\d{2,}/i.test(s.nom);
 const libelle = s => emission(s) ? 'Émission ou mix' : s.feat ? `Featuring de ${s.feat.map(f => f.nom).join(', ')}` : s.type === 'album' ? 'Album' : s.n >= 4 ? 'EP' : 'Single';
 function sorties() {
-  const parId = new Map();
-  for (const a of suivis) for (const s of (cache[a.id] || {}).s || []) if (!parId.has(s.id)) parId.set(s.id, { ...s });
+  const parId = new Map(), S = new Map(suivis.map(a => [a.id, a.name])), N = listeNouv(), c = N && contenu.get(N.id);
+  for (const x of c && c.s || []) {        // tout ce que la version automatique a mis dans « Nouveautés »
+    if (live(x.nom)) continue; const siens = (x.aids || []).some(i => S.has(i)), inv = (x.inv || []).filter(i => S.has(i));
+    if (siens) parId.set(x.id, { ...x, pl: true }); else if (inv.length) parId.set(x.id, { ...x, pl: true, feat: inv.map(id => ({ id, nom: S.get(id) })) });
+  }
+  for (const a of suivis) for (const s of (cache[a.id] || {}).s || []) if (!live(s.nom) && (!parId.has(s.id) || parId.get(s.id).feat)) parId.set(s.id, { ...s, pl: parId.has(s.id) });
   for (const a of suivis) for (const s of (cache[a.id] || {}).f || []) {
-    const d = parId.get(s.id);
+    const d = parId.get(s.id); if (live(s.nom)) continue;
     if (!d) parId.set(s.id, { ...s, feat: [{ id: a.id, nom: a.name }] }); else if (d.feat && !d.feat.some(f => f.id === a.id)) d.feat.push({ id: a.id, nom: a.name });
   }
-  const vus = new Map();                  // une seule version d'une même sortie (explicite, éditée…)
-  for (const s of parId.values()) { const c = plat(s.nom) + '|' + s.aid + '|' + genre(s), d = vus.get(c); if (!d || s.n > d.n) vus.set(c, s); }
+  const vus = new Map();                  // une seule version d'une même sortie, de préférence celle de la playlist
+  for (const s of parId.values()) { const c = net(s.nom.replace(/\s*[([](explicit|clean)[)\]]/i, '')) + '|' + s.aid + '|' + genre(s), d = vus.get(c); if (!d || (!!s.pl > !!d.pl) || (!!s.pl === !!d.pl && s.n > d.n)) vus.set(c, s); }
   return [...vus.values()].sort((a, b) => b.date.localeCompare(a.date) || a.art.localeCompare(b.art, 'fr'));
 }
 
@@ -203,21 +217,33 @@ function listeDecouv() {
 const memoTitres = new Map();
 async function titres(s) {
   const id = await idSpotify(s);
-  if (!memoTitres.has(id)) memoTitres.set(id, (await tout(`/albums/${id}/tracks?limit=50`)).map(t => ({ u: t.uri, a: id, nom: t.name, art: t.artists.map(a => a.name).join(', '), ids: t.artists.map(a => a.id) })));
+  if (!memoTitres.has(id)) memoTitres.set(id, (await tout(`/albums/${id}/tracks?limit=50`)).map(t => ({ u: t.uri, a: id, cle: cleTitre(t.name, t.artists[0].name), nom: t.name, art: t.artists.map(a => a.name).join(', '), ids: t.artists.map(a => a.id) })));
   const l = memoTitres.get(id); if (!s.feat) return l;
   const f = new Set(s.feat.map(x => x.id)), g = l.filter(t => t.ids.some(i => f.has(i))); return g.length ? g : l;
 }
 /* Contenu de chaque playlist : u = titres, a = nombre de titres par album. Relu seulement si la playlist a changé sur Spotify. */
 const contenu = new Map(), lecture = new Map(), verrous = new Map();
-for (const k of Object.keys(localStorage)) if (k.startsWith('nv.pl.')) localStorage.removeItem(k);
-const garder = p => { const c = contenu.get(p.id); ecrit('pc.' + p.id, { s: p.snap, u: [...c.u], a: c.a }); };
-const noter = (c, x, n) => { n > 0 ? c.u.add(x.u) : c.u.delete(x.u); if (x.a) c.a[x.a] = Math.max(0, (c.a[x.a] || 0) + n); };
+for (const k of Object.keys(localStorage)) if (/^nv\.(pl|pc)\./.test(k)) localStorage.removeItem(k);
+const garder = p => { const { u, ...c } = contenu.get(p.id); ecrit('pd.' + p.id, { ...c, snap: p.snap, u: [...u] }); };
+const noter = (c, x, n) => { n > 0 ? c.u.add(x.u) : c.u.delete(x.u); if (x.a) c.a[x.a] = Math.max(0, (c.a[x.a] || 0) + n); if (c.k && x.cle) n > 0 ? c.k[x.cle] = x.u : delete c.k[x.cle]; };
+const listeNouv = () => listes.find(p => p.id === lit('nouveautes', '')) || listes.find(p => p.nom === NOM_LISTE && p.mienne);
 function dedans(p) {
   if (contenu.has(p.id)) return Promise.resolve(contenu.get(p.id));
   if (!lecture.has(p.id)) lecture.set(p.id, (async () => {
-    const m = lit('pc.' + p.id, null), c = { u: new Set(), a: {} };
-    if (m && m.s === p.snap) { c.u = new Set(m.u); c.a = m.a; }
-    else for (const x of await tout(`/playlists/${p.id}/items?limit=100&fields=next,items(item(uri,album(id)))`)) if (x.item && x.item.uri && !c.u.has(x.item.uri)) noter(c, { u: x.item.uri, a: x.item.album && x.item.album.id }, 1);
+    const m = lit('pd.' + p.id, null), N = p === listeNouv(); let c = { u: new Set(), a: {} };
+    if (m && m.snap === p.snap && (!N || m.k)) { const { snap, ...x } = m; c = { ...x, u: new Set(m.u) }; }
+    else if (!N) { for (const x of await tout(`/playlists/${p.id}/items?limit=100&fields=next,items(item(uri,album(id)))`)) if (x.item && x.item.uri && !c.u.has(x.item.uri)) noter(c, { u: x.item.uri, a: x.item.album && x.item.album.id }, 1); }
+    else {                                 // « Nouveautés » : lue en détail, pour l'onglet, les doublons et les versions live
+      Object.assign(c, { k: {}, s: [], trop: [], bis: [], live: [] }); const S = new Map();
+      for (const { item: t } of await tout(`/playlists/${p.id}/items?limit=100&fields=next,items(item(uri,name,artists(id,name),album(id,name,album_type,release_date,release_date_precision,total_tracks,images,external_urls,artists(id,name))))`)) {
+        if (!t || !t.uri) continue; const al = t.album && t.album.artists && t.album.artists.length ? t.album : null, x = { u: t.uri, a: al && al.id, cle: cleTitre(t.name, (t.artists && t.artists[0] || {}).name) };
+        if (c.u.has(x.u)) { if (!c.bis.some(y => y.u === x.u)) c.bis.push(x); continue; }
+        if (live(t.name) || (al && live(al.name))) c.live.push(x); else if (c.k[x.cle]) c.trop.push(x);
+        const avant = c.k[x.cle]; noter(c, x, 1); if (avant) c.k[x.cle] = avant;
+        if (al && recente(al)) { if (!S.has(al.id)) S.set(al.id, { ...allege(al), inv: [] }); const s = S.get(al.id); for (const a of t.artists || []) if (!s.inv.includes(a.id)) s.inv.push(a.id); }
+      }
+      c.s = [...S.values()];
+    }
     contenu.set(p.id, c); garder(p); return c;
   })().finally(() => lecture.delete(p.id)));
   return lecture.get(p.id);
@@ -227,7 +253,7 @@ async function ajouter(cibles, liste) {   // par lots de 100 titres ; renvoie ce
   const fait = []; let souci = null;
   await Promise.all(cibles.map(p => seul(p, async () => {
     try {
-      const c = await dedans(p), vus = new Set(), neufs = liste.filter(x => !c.u.has(x.u) && !vus.has(x.u) && vus.add(x.u));
+      const c = await dedans(p), vus = new Set(), neufs = liste.filter(x => { if (c.u.has(x.u) || vus.has(x.u) || (c.k && x.cle && (c.k[x.cle] || vus.has(x.cle)))) return false; vus.add(x.u); vus.add(x.cle); return true; });
       for (let i = 0; i < neufs.length; i += 100) {
         const lot = neufs.slice(i, i + 100), r = await api(`/playlists/${p.id}/items`, { method: 'POST', corps: { uris: lot.map(x => x.u) } });
         lot.forEach(x => noter(c, x, 1)); p.snap = r.snapshot_id || p.snap; garder(p); fait.push({ p, lot });
@@ -290,16 +316,19 @@ function toast(t, annuler) {
 }
 /* Mise à jour de la playlist : albums et EP en entier, un titre par single, jamais deux fois la même sortie (même si tu la retires) */
 let synchro = lit('synchro', {});         // id sortie -> { u: [titres], d: date de sortie }
-const dejaMis = s => { if (emission(s) || s.rattrapage) return true; const x = synchro[s.id] || synchro[idConnu(s)], c = contenu.get(lit('nouveautes', '')) || contenu.get((listes.find(p => p.nom === NOM_LISTE && p.mienne) || {}).id);
-  if (c && idConnu(s) && (c.a[idConnu(s)] || 0) >= (genre(s) === 'album' ? s.n : 1)) return true;        // déjà mis, par exemple par la version automatique
-  return !!x && (Array.isArray(x.u) || genre(s) !== 'album'); };   // avant, un album n'apportait qu'un titre : à compléter
+const dejaMis = s => {
+  if (emission(s) || s.rattrapage) return true;
+  const x = synchro[s.id] || synchro[idConnu(s)], N = listeNouv(), c = N && contenu.get(N.id), k = c && c.a[idConnu(s)] || 0;
+  if (k && (genre(s) !== 'album' || k >= s.n * 0.6)) return true;      // des titres peuvent manquer : déjà présents ailleurs, ou live
+  return !!x && (Array.isArray(x.u) || genre(s) !== 'album');           // avant, un album n'apportait qu'un titre : à compléter
+};
 async function majNouveautes(discret) {
   const b = $('tout'); if (b.disabled) return; b.disabled = true; b.textContent = 'Mise à jour…';
   const fait = [], neufs = []; let souci = '', otes = 0;
   try {
     const L = affichees().filter(s => !dejaMis(s)), p = await listeNouveautes(), r = await tousTitres(L, k => { b.textContent = `Lecture ${k} sur ${L.length}`; });
     if (r.souci) souci = explique(r.souci);
-    for (const { s, t } of r.ok) if (t.length) neufs.push({ s, l: genre(s) === 'single' ? t.slice(0, 1) : t });
+    for (const { s, t: T } of r.ok) { const t = T.filter(x => !live(x.nom)); if (t.length) neufs.push({ s, l: genre(s) === 'single' ? t.slice(0, 1) : t }); }
     if (neufs.length) { b.textContent = 'Ajout…'; fait.push(...await ajouter([p], neufs.flatMap(x => x.l))); for (const { s, l } of neufs) synchro[s.id] = { u: l.map(x => x.u), d: s.date, a: l[0].a }; ecrit('synchro', synchro); }
     if ($('menage').checked) {
       const lim = isoJour(new Date(Date.now() - 30 * JOUR)), c = await dedans(p), vus = new Set(), vieux = [];
@@ -312,9 +341,21 @@ async function majNouveautes(discret) {
   if (txt || !discret) toast(txt || `« ${NOM_LISTE} » est déjà à jour.`, n ? async () => { await retirer(fait); for (const x of neufs) delete synchro[x.s.id]; ecrit('synchro', synchro); } : null);
 }
 async function listeNouveautes() {
-  let p = listes.find(x => x.id === lit('nouveautes', '')) || listes.find(x => x.nom === NOM_LISTE && x.mienne);
-  if (!p) { const r = await api('/me/playlists', { method: 'POST', corps: { name: NOM_LISTE, public: false, description: 'Remplie depuis Mes nouveautés' } }); p = { id: r.id, nom: r.name, snap: r.snapshot_id, mienne: true }; listes.unshift(p); contenu.set(p.id, { u: new Set(), a: {} }); dessinerListes(); }
+  let p = listeNouv();
+  if (!p) { const r = await api('/me/playlists', { method: 'POST', corps: { name: NOM_LISTE, public: false, description: 'Remplie depuis Mes nouveautés' } }); p = { id: r.id, nom: r.name, snap: r.snapshot_id, mienne: true }; listes.unshift(p); contenu.set(p.id, { u: new Set(), a: {}, k: {}, s: [], trop: [], bis: [], live: [] }); dessinerListes(); }
   ecrit('nouveautes', p.id); return p;
+}
+
+/* Retirer de « Nouveautés » les doublons et versions live qui y sont déjà */
+async function nettoyer() {
+  const b = $('propre'), p = listeNouv(), c = p && contenu.get(p.id); if (!c) return; b.disabled = true;
+  const ote = [...new Map([...c.trop, ...c.live].map(x => [x.u, x])).values()], bis = c.bis.filter(x => !ote.some(y => y.u === x.u)), envoyer = async (m, l) => { for (let i = 0; i < l.length; i += 100) { const r = await api(`/playlists/${p.id}/items`, { method: m, corps: m === 'POST' ? { uris: l.slice(i, i + 100).map(x => x.u) } : { items: l.slice(i, i + 100).map(x => ({ uri: x.u })) } }); p.snap = r.snapshot_id || p.snap; } };
+  const relire = async () => { contenu.delete(p.id); ecrit('pd.' + p.id, null); await dedans(p); dessiner(); statuts(); libelleTout(); majBilan(); };
+  try {
+    await seul(p, async () => { await envoyer('DELETE', [...ote, ...bis]); await envoyer('POST', bis); await relire(); });   // un titre présent deux fois est retiré puis remis une seule fois
+    toast(`${pluriel(ote.length + bis.length, 'doublon ou version live').replace(/doublon ou version lives$/, 'doublons ou versions live')} retiré${ote.length + bis.length > 1 ? 's' : ''}.`, () => seul(p, async () => { await envoyer('POST', [...ote, ...bis]); await relire(); }));
+  } catch (e) { const m = explique(e); if (m) toast(m); await relire().catch(() => {}); }
+  b.disabled = false;
 }
 
 /* ---------- Affichage ---------- */
@@ -370,8 +411,9 @@ function statut(s) {
   return [ok.length && 'Déjà dans ' + ok.join(', '), ...part].filter(Boolean).join(' ; ');
 }
 const statuts = (L = affichees()) => { for (const s of L) { const e = $('f-' + s.id); if (e) e.textContent = statut(s); } };
-const suivies = () => [...new Set([...choisies(), ...listes.filter(p => p.id === lit('nouveautes', '') || (p.nom === NOM_LISTE && p.mienne))])];
-const precharger = () => Promise.all(suivies().map(p => dedans(p).catch(() => {}))).then(() => { statuts(); libelleTout(); });   // le premier ajout n'a plus à attendre
+const suivies = () => [...new Set([...choisies(), listeNouv()])].filter(Boolean);
+const majBilan = () => { const t = $('etat').textContent, i = t.indexOf('Ces 7 derniers jours'); if (i >= 0) etat(t.slice(0, i) + bilan()); };
+const precharger = () => Promise.all(suivies().map(p => dedans(p).catch(() => {}))).then(() => { dessiner(); statuts(); libelleTout(); majBilan(); });   // le premier ajout n'a plus à attendre
 const cartes = new Map();                 // évite de recréer une carte (et son lecteur) pendant le balayage
 let signature = '';
 function dessiner() {
@@ -394,7 +436,8 @@ function dessiner() {
 }
 function libelleTout(L = affichees()) {
   const b = $('tout'), A = L.filter(s => !dejaMis(s)), k = A.length, n = A.reduce((t, s) => t + (genre(s) === 'album' ? s.n : 1), 0); if (b.disabled) return;
-  b.textContent = 'Mettre à jour'; $('reste').textContent = k ? `${pluriel(k, 'sortie')} à ajouter, soit environ ${pluriel(n, 'titre')} : albums et EP en entier, un titre par single.` : 'Toutes les sorties affichées y sont déjà.';
+  const N = listeNouv(), c = N && contenu.get(N.id), z = c && c.k ? new Set([...c.trop, ...c.live, ...c.bis].map(x => x.u)).size : 0; $('propre').hidden = !z; $('propre').textContent = z > 1 ? `Retirer ${z} doublons ou live` : 'Retirer 1 doublon ou live';
+  b.textContent = 'Mettre à jour'; $('reste').textContent = k ? `${pluriel(k, 'sortie')} à ajouter, soit environ ${pluriel(n, 'titre')} : albums et EP en entier, un titre par single, sans doublon ni version live.` : 'Toutes les sorties affichées y sont déjà.';
 }
 const resumer = () => { const x = choisies(); $('resume').textContent = x.length ? x.map(p => p.nom).join(', ') : 'Aucune playlist choisie'; $('choix').classList.toggle('vierge', !x.length); };
 function dessinerListes() {
@@ -466,7 +509,8 @@ $('okcid').onclick = () => { const v = $('cid').value.trim(); if (!/^[0-9a-f]{32
 $('entrer').onclick = $('autoriser').onclick = () => connecter(); $('autrecid').onclick = () => { $('cid').value = lit('cid', ''); montrer('reglage'); };
 $('sortir').onclick = () => deconnecter('Tu es déconnecté sur cet appareil.');
 $('cherche').oninput = dessinerListes; $('masques').onchange = dessiner;
-$('jours').value = lit('jours', '14'); $('jours').onchange = e => { ecrit('jours', e.target.value); dessiner(); };
+if (!lit('v8', false)) { ecrit('jours', '7'); ecrit('v8', true); }
+$('propre').onclick = nettoyer; $('jours').value = lit('jours', '7'); $('jours').onchange = e => { ecrit('jours', e.target.value); dessiner(); };
 document.querySelectorAll('[data-type]').forEach(b => { b.setAttribute('aria-pressed', String(types.has(b.dataset.type))); b.onclick = () => { const t = b.dataset.type; types.has(t) ? types.delete(t) : types.add(t); ecrit('types', [...types]); b.setAttribute('aria-pressed', String(types.has(t))); dessiner(); }; });
 document.querySelectorAll('[data-vue]').forEach(b => { b.onclick = () => { vue = b.dataset.vue; document.querySelectorAll('[data-vue]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); dessiner(); }; });
 $('tout').onclick = () => majNouveautes(false);

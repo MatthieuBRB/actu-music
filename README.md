@@ -10,7 +10,7 @@ Site statique pour GitHub Pages, sans serveur ni secret. La connexion Spotify (P
 
 `outils/completer.py` ajoute pochettes et nombre de titres à `decouvertes.json` après chaque réécriture.
 
-`outils/auto.py`, lancé chaque jour par GitHub Actions, remplit la playlist « Nouveautés » une fois les trois secrets enregistrés.
+`outils/auto.py`, lancé chaque vendredi par GitHub Actions, remplit la playlist « Nouveautés » une fois les trois secrets enregistrés.
 
 `decouvertes.json` contient la sélection hebdomadaire :
 `{"maj":"AAAA-MM-JJ","intro":"…","items":[{"artiste":"","titre":"","famille":"","raison":"","source":{"nom":"","url":"https://…"}}]}`

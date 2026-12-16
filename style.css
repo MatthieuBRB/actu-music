@@ -27,6 +27,7 @@ header>:not(.disque){position:relative;z-index:1}
 ol{padding-left:22px}ol li{margin:16px 0;max-width:72ch}.copie{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.copie code,.copie input{flex:1 1 240px}
 code{background:var(--pale);padding:10px 12px;border-radius:6px;overflow-wrap:anywhere}.err{color:light-dark(#b3123a,#ff8fa5);font-weight:700}
 
+#propre{width:100%;border-color:#fff;color:#fff}#propre:hover{background:#ffffff22}
 #nouv a{color:#fff;display:inline-flex;align-items:center;min-height:40px}#automatique ul{padding-left:20px}#automatique ul li{margin:16px 0}#automatique ul code{padding:6px 8px}#afin{background:var(--pale);border-radius:10px;padding:18px;margin-block:18px}#afin p{margin:10px 0}
 
 aside{display:contents}
