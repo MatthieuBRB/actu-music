@@ -1,6 +1,6 @@
 """Remplit la playlist « Nouveautés » sans ouvrir le site. Lancé chaque vendredi par .github/workflows/nouveautes.yml.
 Variables : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN (secrets GitHub), GARDER_JOURS (facultatif).
-Les sorties sont repérées sur Deezer (sans clé), puis retrouvées sur Spotify, où l'identifiant de l'artiste
+Les sorties sont repérées sur Deezer et Apple Music (sans clé), puis retrouvées sur Spotify, où l'identifiant de l'artiste
 suivi est contrôlé : un homonyme ne peut donc rien ajouter. Albums et EP en entier, un titre par single,
 sans version live ni doublon (même titre et même artiste principal, même avec un autre identifiant).
 Le dépôt est public, donc son journal aussi : ce programme n'affiche que des nombres, jamais de noms."""
@@ -91,14 +91,46 @@ def dz(chemin):
     return {}
 suivis = tout("/me/following?type=artist&limit=50", lambda x: x["artists"])
 lim, auj = (date.today() - timedelta(JOURS)).isoformat(), date.today().isoformat()
+def catalogue(i):                             # les sorties récentes ne sont pas toujours dans les 100 premières
+    L = []
+    for k in (0, 100, 200):
+        p = dz(f"artist/{i}/albums?limit=100&index={k}").get("data", []); L += p
+        if len(p) < 100: break
+    return L
 def sorties(a):
     L = sorted((x for x in dz("search/artist?limit=10&q=" + urllib.parse.quote(a["name"])).get("data", []) if plat(x["name"]) == plat(a["name"])), key=lambda x: -x.get("nb_fan", 0))[:2]
-    return [(a, x) for d in L for x in dz(f"artist/{d['id']}/albums?limit=100").get("data", []) if lim <= x.get("release_date", "") <= auj and x["record_type"] != "compile" and not MIX.search(x["title"]) and not live(x["title"])]
+    return [(a, x) for d in L for x in catalogue(d["id"]) if lim <= x.get("release_date", "") <= auj and x["record_type"] != "compile" and not MIX.search(x["title"]) and not live(x["title"])]
 trouvees, cles = [], set()
 for l in ThreadPoolExecutor(8).map(sorties, suivis):
     for a, x in l:
         k = a["id"] + "|" + plat(x["title"]) + "|" + x["record_type"]
         if k not in cles and k not in E["vus"]: cles.add(k); trouvees.append((k, a, x))
+
+# --- deuxième avis, Apple Music : Deezer oublie parfois une sortie dans la liste d'un artiste. Une panne d'Apple ne bloque rien
+AP, ecart, apple = os.environ.get("URL_APPLE", "https://itunes.apple.com/"), float(os.environ.get("ECART_APPLE", "3.2")), 0
+def ap(chemin):                               # environ 20 demandes par minute au plus
+    for n in range(3):
+        time.sleep(ecart * (1 + 4 * n))
+        try: return requete(AP + chemin).get("results", [])
+        except (OSError, ValueError): pass
+    raise LookupError
+try:
+    I = E.setdefault("apple", {})             # identifiants Apple, cherchés une seule fois par artiste
+    for a in suivis:
+        if a["id"] not in I:
+            I[a["id"]] = next((x["artistId"] for x in ap("search?entity=musicArtist&limit=8&country=FR&term=" + urllib.parse.quote(a["name"])) if plat(x["artistName"]) == plat(a["name"])), 0); sauver()
+    connues, L = {(a["id"], plat(x["title"])) for l in trouvees for a, x in [l[1:]]} | {tuple(k.split("|")[:2]) for k in E["vus"]}, [a for a in suivis if I[a["id"]]]
+    for i in range(0, len(L), 10):
+        lot = {I[a["id"]]: a for a in L[i:i + 10]}
+        for x in ap("lookup?entity=album&limit=40&sort=recent&country=FR&id=" + ",".join(map(str, lot))):
+            t, d = x.get("collectionName", ""), x.get("releaseDate", "")[:10]
+            if x.get("wrapperType") != "collection" or not lim <= d <= auj or MIX.search(t) or live(t) or x.get("artistName") == "Various Artists": continue
+            m = re.search(r" - (Single|EP)$", t); titre, genre = t[:m.start()] if m else t, m[1].lower() if m else "album"
+            mots = f" {net(x.get('artistName', ''))} {net(t)} "       # collaboration rangée chez un autre artiste : on retrouve celui que tu suis
+            for a in [lot[x["artistId"]]] if x.get("artistId") in lot else [a for a in lot.values() if f" {net(a['name'])} " in mots]:
+                if (a["id"], plat(titre)) in connues: continue
+                connues.add((a["id"], plat(titre))); apple += 1; trouvees.append((a["id"] + "|" + plat(titre) + "|" + genre, a, {"title": titre, "record_type": genre, "release_date": d}))
+except LookupError: print("Apple Music n'a pas répondu : seules les sorties de Deezer sont traitées.")
 
 # --- les mêmes sur Spotify
 def chercher(a, x):
@@ -143,6 +175,6 @@ if GARDER > 0:
     for v in E["vus"].values():
         if v["d"] < vieux: v["u"] = []
 E["fini"] = date.today().isoformat(); sauver()
-m = f"{len(suivis)} artistes vérifiés, {len(trouvees) - absentes} sorties traitées, {ajoutes} titres ajoutés, {len(otes)} retirés, {absentes} sorties pas encore trouvées sur Spotify."
+m = f"{len(suivis)} artistes vérifiés, {len(trouvees) - absentes} sorties traitées, {ajoutes} titres ajoutés, {len(otes)} retirés, {absentes} sorties pas encore trouvées sur Spotify, {apple} sorties repérées seulement chez Apple Music."
 print(m)
 if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(m + "\n")

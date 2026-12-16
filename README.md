@@ -1,6 +1,6 @@
 # actu-music
 
-Site personnel : nouveautés des artistes suivis sur Spotify, découvertes de la semaine et ajout à plusieurs playlists en un clic.
+Site personnel : découvertes musicales de la semaine et ajout à plusieurs playlists en un clic. Les nouveautés des artistes suivis vont directement dans une playlist Spotify.
 
 Site statique pour GitHub Pages, sans serveur ni secret. La connexion Spotify (PKCE) reste dans le navigateur.
 
