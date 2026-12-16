@@ -90,10 +90,11 @@ async function appel(chemin, { method = 'GET', corps } = {}) {
   }
 }
 async function tout(chemin, lire = x => x) { const l = []; for (let u = chemin; u;) { const p = lire(await api(u)); l.push(...p.items.filter(Boolean)); u = p.next; } return l; }
+const quand = t => new Date(t).toLocaleString('fr-FR', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
 function explique(e) {
   if (e.code === 'absent') return 'Cet album est introuvable sur Spotify.';
   if (e.code === 401) { deconnecter('Ta session Spotify a expiré. Reconnecte-toi.'); return ''; }
-  if (e.code === 429) return 'Spotify demande une pause jusqu’à ' + new Date(e.jusqu).toLocaleString('fr-FR', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + '. Ce qui est déjà trouvé reste affiché.';
+  if (e.code === 429) return 'Spotify demande une pause jusqu’à ' + quand(e.jusqu) + '. Ce qui est déjà trouvé reste affiché.';
   if (e.code === 403) return 'Spotify refuse l’accès. Vérifie que ton compte est Premium et que c’est bien celui qui a créé l’application.';
   if (e instanceof TypeError) return 'Spotify est injoignable. Vérifie ta connexion internet.';
   return 'Spotify a répondu : ' + e.message;
@@ -104,7 +105,9 @@ let cache = lit('cache', {});            // id artiste -> { t, tf, s: [sorties],
 const faits = lit('faits', {}), masques = new Set(lit('masques', []));
 const allege = a => ({ id: a.id, nom: a.name, art: a.artists.map(x => x.name).join(', '), aid: a.artists[0].id, aids: a.artists.map(x => x.id), date: a.release_date, n: a.total_tracks, type: a.album_type, img: ((a.images || []).find(i => i.width && i.width <= 320) || (a.images || [])[0] || {}).url || '', url: (a.external_urls || {}).spotify || 'https://open.spotify.com/album/' + a.id });
 const recente = a => a && !live(a.name) && a.release_date_precision === 'day' && a.release_date >= isoJour(new Date(Date.now() - 61 * JOUR)) && a.release_date <= isoJour(new Date(Date.now() + JOUR));
+let balaye = false;                      // vrai pendant une recherche demandée avec « Chercher des sorties »
 async function balayer(force) {
+  balaye = true;
   const n = ++balayage, now = Date.now(), vu = (a, k) => (cache[a.id] || {})[k] || 0;
   const A = suivis.filter(a => now - vu(a, 't') > (force ? 36e5 : 6 * JOUR)).sort((a, b) => vu(a, 't') - vu(b, 't'));
   const F = suivis.filter(a => now - vu(a, 'tf') > 7 * JOUR).sort((a, b) => vu(a, 'tf') - vu(b, 'tf'));
@@ -127,14 +130,14 @@ async function balayer(force) {
       cache[a.id] = { ...cache[a.id], tf: Date.now(), f }; ecrit('cache', cache); if (f.length) dessiner();
     }
     fini();
-  } catch (e) { if (n === balayage) { $('barre').hidden = true; const m = explique(e); if (m) etat(`${m} ${bilan()}`); dessiner(); } }
+  } catch (e) { if (n === balayage) { $('barre').hidden = true; const m = explique(e); if (m) etat(e.code === 429 ? bilan() : `${m} ${bilan()}`); dessiner(); } }
 }
 function bilan() {
   if (!suivis.length) return 'Tu ne suis encore aucun artiste sur Spotify.';
   const min = isoJour(new Date(Date.now() - 7 * JOUR)), L = sorties().filter(s => s.date >= min && s.date <= isoJour(new Date())), A = new Set();
   for (const s of L) if (s.feat) s.feat.forEach(f => A.add(f.id)); else (s.aids || [s.aid]).filter(i => suivis.some(a => a.id === i)).forEach(i => A.add(i));
-  const faits7 = suivis.filter(a => (cache[a.id] || {}).t > Date.now() - 7 * JOUR).length;
-  return `Ces 7 derniers jours : ${pluriel(L.length, 'sortie')} chez ${pluriel(A.size, 'artiste')} que tu suis.` + (faits7 < suivis.length ? ` Vérification complémentaire sur Spotify : ${faits7} artistes sur ${suivis.length}.` : '');
+  const faits7 = suivis.filter(a => (cache[a.id] || {}).t > Date.now() - 7 * JOUR).length, arret = balaye && $('barre').hidden && faits7 < suivis.length;
+  return `Ces 7 derniers jours : ${pluriel(L.length, 'sortie')} chez ${pluriel(A.size, 'artiste')} que tu suis.` + (arret ? ` Recherche arrêtée à ${faits7} artistes sur ${suivis.length} : limite de Spotify atteinte. Relance-la ${pauses.artists > Date.now() ? 'après ' + quand(pauses.artists) : 'demain'}, elle reprendra au suivant.` : '');
 }
 function fini() { $('barre').hidden = true; dessiner(); etat(bilan()); }
 const genre = s => s.feat ? 'feat' : s.type === 'album' || s.n >= 4 ? 'album' : 'single';
@@ -429,7 +432,7 @@ function dessiner() {
     const c = s.id + masques.has(s.id) + (s.feat ? s.feat.length : '') + D + (s.pourquoi || ''); if (!cartes.has(c)) cartes.set(c, carte(s)); N.push(cartes.get(c));
   }
   if (!N.length) N.push(D ? h('div', { className: 'vide' }, h('h3', {}, 'Pas encore de découvertes'), h('p', {}, 'Clique sur « Copier mon profil musical », puis colle-le dans ta conversation avec Claude. Il s’en servira pour préparer une sélection chaque vendredi.'))
-    : h('div', { className: 'vide' }, h('h3', {}, 'Rien de neuf sur cette période'), h('p', {}, $('barre').hidden ? 'Élargis la période ou réactive des types de sorties.' : 'La recherche est en cours, les sorties apparaîtront ici au fur et à mesure.')));
+    : h('div', { className: 'vide' }, h('h3', {}, 'Rien de neuf sur cette période'), h('p', {}, $('barre').hidden ? 'Cet onglet se remplit chaque vendredi avec la playlist « Nouveautés ». Tu peux élargir la période, ou lancer « Chercher des sorties ».' : 'La recherche est en cours, les sorties apparaîtront ici au fur et à mesure.')));
   for (let i = 0; i < N.length; i++) if (g.children[i] !== N[i]) g.insertBefore(N[i], g.children[i] || null);
   while (g.children.length > N.length) g.lastChild.remove();
   statuts(L); majLot();
@@ -499,7 +502,7 @@ async function ouvrir(force = false) {
       const ids = new Set(suivis.map(a => a.id)); for (const k of Object.keys(cache)) if (!ids.has(k)) delete cache[k];
     }
   } catch (e) { const m = explique(e); if (m) etat(`${m} ${suivis.length ? bilan() : ''}`); dessiner(); return; }
-  dessiner(); await balayer(force);
+  if (force) { await balayer(true); balaye = false; } else fini();   // à l'ouverture, aucun artiste n'est interrogé : l'onglet vient de la playlist
   if ($('auto').checked && vue === 'suivis' && !$('appli').hidden) await majNouveautes(true);
   lireBiblio().catch(() => {}).then(() => dessiner());
 }
