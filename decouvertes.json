@@ -133,6 +133,183 @@
    "date": "2026-12-04",
    "famille": "Proche de tes artistes",
    "raison": "Album électro de douze titres, proche de Fred again.."
+  },
+  {
+   "artiste": "Worakls",
+   "titre": "Orchestra",
+   "date": "2019-03-08",
+   "titres": 10,
+   "rattrapage": true,
+   "raison": "Électro mélodique jouée avec un vrai orchestre."
+  },
+  {
+   "artiste": "Carpenter Brut",
+   "titre": "Leather Teeth",
+   "date": "2018-02-23",
+   "titres": 8,
+   "rattrapage": true,
+   "raison": "Huit titres de synthwave, pensés comme la bande-son d’un film d’horreur des années 80."
+  },
+  {
+   "artiste": "Bring Me The Horizon",
+   "titre": "amo",
+   "date": "2019-01-25",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Le groupe y mélange rock, pop et électro."
+  },
+  {
+   "artiste": "Kavinsky",
+   "titre": "Reborn",
+   "date": "2022-03-25",
+   "titres": 12,
+   "rattrapage": true,
+   "raison": "Son retour, neuf ans après « OutRun »."
+  },
+  {
+   "artiste": "The Toxic Avenger",
+   "titre": "ANGST",
+   "date": "2011-05-16",
+   "titres": 16,
+   "rattrapage": true,
+   "raison": "Son premier album, au son électro plus brut."
+  },
+  {
+   "artiste": "Stupeflip",
+   "titre": "Stup Forever",
+   "date": "2022-09-16",
+   "titres": 17,
+   "rattrapage": true,
+   "raison": "Rap, rock et humour absurde, dans l’univers du Crou."
+  },
+  {
+   "artiste": "Fred again..",
+   "titre": "ten days",
+   "date": "2024-09-06",
+   "titres": 20,
+   "rattrapage": true,
+   "raison": "Dix titres, dix journées, reliés par de courts interludes."
+  },
+  {
+   "artiste": "ONE OK ROCK",
+   "titre": "Luxury Disease",
+   "date": "2022-09-09",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Du rock de stade, entre japonais et anglais."
+  },
+  {
+   "artiste": "Vitalic",
+   "titre": "Ok Cowboy",
+   "date": "2005-04-04",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Son premier album, avec « La Rock 01 » et « Poney Part 1 »."
+  },
+  {
+   "artiste": "Vald",
+   "titre": "V",
+   "date": "2022-02-04",
+   "titres": 16,
+   "rattrapage": true,
+   "raison": "Son album de 2022, seize titres."
+  },
+  {
+   "artiste": "Swedish House Mafia",
+   "titre": "Paradise Again",
+   "date": "2022-04-15",
+   "titres": 17,
+   "rattrapage": true,
+   "raison": "Le premier vrai album studio du trio, avec « Moth to a Flame »."
+  },
+  {
+   "artiste": "Aimer",
+   "titre": "Walpurgis",
+   "date": "2021-04-14",
+   "titres": 14,
+   "rattrapage": true,
+   "raison": "Aimer a chanté de nombreux génériques d’anime, dont ceux de Fate/stay night."
+  },
+  {
+   "artiste": "STARSET",
+   "titre": "DIVISIONS",
+   "date": "2019-09-13",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Troisième album du groupe, avec « MANIFEST »."
+  },
+  {
+   "artiste": "Ben Böhmer",
+   "titre": "Begin Again",
+   "date": "2021-09-24",
+   "titres": 11,
+   "rattrapage": true,
+   "raison": "House mélodique et planante."
+  },
+  {
+   "artiste": "NF",
+   "titre": "Mansion",
+   "date": "2015-03-31",
+   "titres": 12,
+   "rattrapage": true,
+   "raison": "Son premier album sous le nom de NF."
+  },
+  {
+   "artiste": "ROSALÍA",
+   "titre": "LUX",
+   "date": "2025-11-07",
+   "titres": 15,
+   "rattrapage": true,
+   "raison": "Un album très orchestral, chanté dans de nombreuses langues."
+  },
+  {
+   "artiste": "Sub Focus",
+   "titre": "Evolve",
+   "date": "2023-05-12",
+   "titres": 14,
+   "rattrapage": true,
+   "raison": "Drum and bass, pour changer de la house."
+  },
+  {
+   "artiste": "Møme",
+   "titre": "Panorama",
+   "date": "2016-11-25",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Électro ensoleillée, avec « Aloha »."
+  },
+  {
+   "artiste": "Eric Prydz",
+   "titre": "Opus",
+   "date": "2016-02-05",
+   "titres": 19,
+   "rattrapage": true,
+   "raison": "Deux heures de progressive house, dont le morceau-titre."
+  },
+  {
+   "artiste": "League of Legends",
+   "titre": "Warsongs",
+   "date": "2016-01-14",
+   "titres": 11,
+   "rattrapage": true,
+   "raison": "Des musiques du jeu remixées par des producteurs électro."
+  },
+  {
+   "artiste": "Kendrick Lamar",
+   "titre": "To Pimp A Butterfly",
+   "date": "2015-03-16",
+   "titres": 16,
+   "rattrapage": true,
+   "raison": "Rap mêlé de jazz et de funk, avec « Alright »."
+  },
+  {
+   "artiste": "Todiefor",
+   "titre": "cross/øver",
+   "date": "2026-07-01",
+   "titres": 17,
+   "rattrapage": true,
+   "raison": "Son album de 2026, dix-sept titres."
   }
- ]
+ ],
+ "proposes": []
 }

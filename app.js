@@ -3,7 +3,7 @@
    Tout reste dans le navigateur ; seules les API de Spotify sont appelées. */
 const $ = i => document.getElementById(i);
 const API = 'https://api.spotify.com/v1', ACC = 'https://accounts.spotify.com';
-const SCOPES = 'user-follow-read user-top-read playlist-read-private playlist-read-collaborative playlist-modify-private playlist-modify-public';
+const SCOPES = 'user-follow-read user-top-read user-library-read playlist-read-private playlist-read-collaborative playlist-modify-private playlist-modify-public';
 const REDIR = location.origin + location.pathname.replace(/index\.html$/, '');
 const NOM_LISTE = 'Nouveautés', JOUR = 864e5;
 const lit = (k, d) => { try { const v = localStorage.getItem('nv.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } };
@@ -27,7 +27,7 @@ async function demandeJeton(corps) {
   const r = await fetch(ACC + '/api/token', { method: 'POST', body: new URLSearchParams({ client_id: lit('cid', ''), ...corps }) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(d.error_description || d.error || 'connexion refusée'); e.code = r.status; throw e; }
-  jeton = { a: d.access_token, r: d.refresh_token || (jeton && jeton.r), fin: Date.now() + (d.expires_in - 60) * 1000 };
+  jeton = { a: d.access_token, r: d.refresh_token || (jeton && jeton.r), fin: Date.now() + (d.expires_in - 60) * 1000, s: d.scope || (jeton && jeton.s) || '' };
   ecrit('jeton', jeton);
 }
 let renouv = null;
@@ -139,23 +139,62 @@ function sorties() {
 
 /* ---------- Découvertes : liste préparée chaque semaine, retrouvée sur Spotify ---------- */
 const trouve = lit('trouve', {});
+const cleAlb = (art, t) => plat(art) + '|' + plat(t), RATTRAPAGE = 8;
+async function retrouver(d) {              // cherche une sortie sur Spotify ; un échec n'est retenté qu'après trois jours
+  const c = cleAlb(d.artiste, d.titre), m = trouve[c]; if (m && (m.id || Date.now() - m.rate < 3 * JOUR)) return;
+  let t = null;
+  for (const q of [`album:"${d.titre}" artist:"${d.artiste}"`, `${d.artiste} ${d.titre}`]) {
+    const l = (((await api('/search?' + new URLSearchParams({ q, type: 'album', limit: 10 }))).albums || {}).items || []).filter(Boolean);
+    l.sort((x, y) => d.rattrapage && d.titres ? Math.abs(x.total_tracks - d.titres) - Math.abs(y.total_tracks - d.titres) : y.total_tracks - x.total_tracks);
+    const a = l.find(x => x.artists.some(y => plat(y.name) === plat(d.artiste)) && (plat(x.name) === plat(d.titre) || plat(x.name).startsWith(plat(d.titre) + ' ')));
+    if (a) { t = allege(a); break; }
+  }
+  trouve[c] = t || { rate: Date.now() }; ecrit('trouve', trouve); if (vue === 'decouvertes') dessiner();
+}
 async function chercherDecouvertes() {
   if (!decouv) { try { const r = await fetch('decouvertes.json', { cache: 'no-cache' }); decouv = r.ok ? await r.json() : { items: [] }; } catch { decouv = { items: [] }; } dessiner(); }
   try {
-    for (const d of decouv.items) {
-      const c = plat(d.artiste) + '|' + plat(d.titre); if (c in trouve) continue;
-      let t = null;
-      for (const q of [`album:"${d.titre}" artist:"${d.artiste}"`, `${d.artiste} ${d.titre}`]) {
-        const l = ((await api('/search?' + new URLSearchParams({ q, type: 'album', limit: 10 }))).albums || {}).items || [];
-        const a = l.filter(Boolean).sort((x, y) => y.total_tracks - x.total_tracks).find(x => x.artists.some(y => plat(y.name) === plat(d.artiste)) && (plat(x.name) === plat(d.titre) || plat(x.name).startsWith(plat(d.titre) + ' ')));
-        if (a) { t = allege(a); break; }
-      }
-      trouve[c] = t; if (t) ecrit('trouve', trouve);
-      if (vue === 'decouvertes') dessiner();
-    }
+    for (const d of decouv.items) if (!d.rattrapage) await retrouver(d);
+    await lireBiblio();
+    for (const d of decouv.items) if (d.rattrapage && !connu(d)) { if (listeDecouv().filter(s => s.rattrapage && !masques.has(s.id)).length >= RATTRAPAGE) break; await retrouver(d); }
   } catch (e) { if (vue === 'decouvertes') { const m = explique(e); if (m) etat(m); } }
+  if (vue === 'decouvertes') dessiner();
 }
-const listeDecouv = () => { const S = new Set(suivis.map(a => plat(a.name))); return (decouv ? decouv.items : []).filter(d => !S.has(plat(d.artiste))).map(d => { const t = trouve[plat(d.artiste) + '|' + plat(d.titre)]; return t ? { ...t, pourquoi: d.raison, famille: d.famille, source: d.source } : null; }).filter(Boolean); };
+
+/* Ce que tu connais déjà : albums enregistrés, titres likés, titres les plus écoutés et playlists.
+   Spotify ne donne pas l'historique d'écoute complet. Lecture par petits lots : 20 requêtes par visite, 60 par jour. */
+const bib = lit('biblio', { alb: {}, tit: {}, src: {}, use: [] });
+async function lireBiblio() {
+  const sem = Math.floor(Date.now() / (7 * JOUR)), S = [];
+  for (const r of ['short_term', 'medium_term', 'long_term']) S.push(['top' + r, sem, `/me/top/tracks?limit=50&time_range=${r}`]);
+  if ((jeton.s || '').includes('user-library-read')) S.push(['albums', sem, '/me/albums?limit=50'], ['titres', Math.floor(sem / 4), '/me/tracks?limit=50']);
+  for (const p of listes) if (p.mienne) S.push(['pl' + p.id, p.snap, `/playlists/${p.id}/items?limit=100&fields=next,items(item(name,album(name,artists(name))))`]);
+  bib.use = bib.use.filter(t => t > Date.now() - JOUR); let reste = Math.min(20, 60 - bib.use.length);
+  try {
+    for (const [id, marque, url] of S) {
+      let x = bib.src[id]; if (!x || (x.m !== marque && !x.u && Date.now() - x.t > 7 * JOUR)) x = bib.src[id] = { m: marque, u: url, t: 0 };
+      while (x.u) {
+        if (reste-- <= 0) return;
+        bib.use.push(Date.now()); const p = await api(x.u);
+        for (const i of p.items || []) {
+          const t = i && (i.item || i.track || (i.album && i.added_at ? null : i)), al = t ? t.album : i && i.album; if (!al || !al.artists || !al.artists[0]) continue;
+          const c = cleAlb(al.artists[0].name, al.name); if (!t) bib.alb[c] = 1; else { const l = bib.tit[c] ||= [], n = plat(t.name).slice(0, 24); if (!l.includes(n)) l.push(n); }
+        }
+        x.u = p.next || null; if (!x.u) x.t = Date.now();
+      }
+    }
+  } finally { ecrit('biblio', bib); }
+}
+const possedes = d => { const c = cleAlb(d.artiste, d.titre); let n = 0; for (const k in bib.tit) if (k === c || k.startsWith(c + ' ')) n = Math.max(n, bib.tit[k].length); return n; };
+const connu = d => { const c = cleAlb(d.artiste, d.titre); return !!bib.alb[c] || Object.keys(bib.alb).some(k => k.startsWith(c + ' ')) || possedes(d) >= Math.max(3, (d.titres || 12) / 3); };
+function listeDecouv() {
+  const S = new Set(suivis.map(a => plat(a.name))), L = [];
+  for (const d of decouv ? decouv.items : []) {
+    const t = trouve[cleAlb(d.artiste, d.titre)]; if (!t || !t.id || (d.rattrapage ? connu(d) : S.has(plat(d.artiste)))) continue;
+    const n = d.rattrapage ? possedes(d) : 0; L.push({ ...t, rattrapage: !!d.rattrapage, famille: d.rattrapage ? '' : d.famille, pourquoi: d.raison + (n ? ` Tu en as déjà ${pluriel(n, 'titre')}.` : ''), source: d.source });
+  }
+  return L;
+}
 
 /* ---------- Titres et ajout aux playlists ---------- */
 const memoTitres = new Map();
@@ -217,7 +256,7 @@ function toast(t, annuler) {
 }
 /* Mise à jour de la playlist : albums et EP en entier, un titre par single, jamais deux fois la même sortie (même si tu la retires) */
 let synchro = lit('synchro', {});         // id sortie -> { u: [titres], d: date de sortie }
-const dejaMis = s => { if (emission(s)) return true; const x = synchro[s.id]; return !!x && (Array.isArray(x.u) || genre(s) !== 'album'); };   // avant, un album n'apportait qu'un titre : à compléter
+const dejaMis = s => { if (emission(s) || s.rattrapage) return true; const x = synchro[s.id]; return !!x && (Array.isArray(x.u) || genre(s) !== 'album'); };   // avant, un album n'apportait qu'un titre : à compléter
 async function majNouveautes(discret) {
   const b = $('tout'); if (b.disabled) return; b.disabled = true; b.textContent = 'Mise à jour…';
   const fait = [], neufs = []; let souci = '', otes = 0;
@@ -244,7 +283,7 @@ async function listeNouveautes() {
 const types = new Set(lit('types', ['album', 'single', 'feat']));
 function affichees() {
   const voir = $('masques').checked;
-  if (vue === 'decouvertes') return listeDecouv().filter(s => voir || !masques.has(s.id));
+  if (vue === 'decouvertes') { const L = listeDecouv().filter(s => voir || !masques.has(s.id)); return [...L.filter(s => !s.rattrapage), ...L.filter(s => s.rattrapage).slice(0, voir ? 99 : RATTRAPAGE)]; }
   const min = isoJour(new Date(Date.now() - Number($('jours').value) * JOUR)), max = isoJour(new Date());
   return sorties().filter(s => s.date >= min && s.date <= max && types.has(genre(s)) && (voir || !masques.has(s.id)));
 }
@@ -252,7 +291,7 @@ const ouverts = new Map();                // id -> { ecoute, liste } : ce que l'
 function carte(s) {
   const o = ouverts.get(s.id) || {}, n = s.feat ? null : s.n;
   const bAj = h('button', { className: 'fort', on: () => clicAjout(bAj, async () => (await titres(s)).map(t => t.uri), s) }, n === null ? 'Ajouter le titre' : n === 1 ? 'Ajouter' : `Ajouter les ${n} titres`);
-  const cache = masques.has(s.id), bMasq = h('button', { className: cache ? '' : 'croix', title: cache ? '' : 'Masquer', 'aria-label': `${cache ? 'Réafficher' : 'Masquer'} ${s.nom}`, on: () => { cache ? masques.delete(s.id) : masques.add(s.id); ecrit('masques', [...masques].slice(-3000)); dessiner(); } }, cache ? 'Réafficher' : '×');
+  const cache = masques.has(s.id), bMasq = h('button', { className: cache ? '' : 'croix', title: cache ? '' : s.rattrapage ? 'Je le connais déjà' : 'Masquer', 'aria-label': `${cache ? 'Réafficher' : s.rattrapage ? 'Je connais déjà' : 'Masquer'} ${s.nom}`, on: () => { cache ? masques.delete(s.id) : masques.add(s.id); ecrit('masques', [...masques].slice(-3000)); dessiner(); if (s.rattrapage) chercherDecouvertes(); } }, cache ? 'Réafficher' : '×');
   const extra = h('div', { className: 'large' });
   const basc = k => { ouverts.set(s.id, { ...(ouverts.get(s.id) || {}), [k]: !(ouverts.get(s.id) || {})[k] }); remplir(); };
   const remplir = async () => {
@@ -277,20 +316,21 @@ function carte(s) {
   if (o.ecoute || o.liste) remplir(); else { bEc.textContent = 'Écouter'; bTi.textContent = 'Titres'; }
   return el;
 }
-const jourCourt = d => { const [y, m, j] = d.split('-').map(Number); return new Date(y, (m || 1) - 1, j || 1).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }); };
+const jourCourt = d => { const [y, m, j] = d.split('-').map(Number); return new Date(y, (m || 1) - 1, j || 1).toLocaleDateString('fr-FR', y === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { year: 'numeric' }); };
 const majFait = id => { const e = $('f-' + id); if (e) e.textContent = faits[id] ? 'Ajouté à ' + faits[id].join(', ') : ''; };
 const cartes = new Map();                 // évite de recréer une carte (et son lecteur) pendant le balayage
 let signature = '';
 function dessiner() {
   if ($('appli').hidden) return;
   const L = affichees(), g = $('grille'), D = vue === 'decouvertes';
-  $('filtres').hidden = D; $('profil').hidden = !D; $('actu').hidden = D;
+  $('filtres').hidden = D; $('profil').hidden = !D; $('acces').hidden = !D || !jeton || (jeton.s || '').includes('user-library-read'); $('actu').hidden = D;
   $('intro').textContent = D && decouv && decouv.intro && L.length ? decouv.intro : '';
   libelleTout(L);
-  const sig = vue + L.map(s => s.id + masques.has(s.id) + (s.feat ? s.feat.length : '')).join(); if (sig === signature && L.length) { L.forEach(s => majFait(s.id)); return; } signature = sig;
-  const N = [];
+  const sig = vue + L.map(s => s.id + masques.has(s.id) + (s.feat ? s.feat.length : '') + (s.pourquoi || '')).join(); if (sig === signature && L.length) { L.forEach(s => majFait(s.id)); return; } signature = sig;
+  const N = []; let part = null;
   for (const s of L) {
-    const c = s.id + masques.has(s.id) + (s.feat ? s.feat.length : '') + D; if (!cartes.has(c)) cartes.set(c, carte(s)); N.push(cartes.get(c));
+    if (D && s.rattrapage !== part) { part = s.rattrapage; N.push(h('div', { className: 'partie' }, h('h2', {}, part ? 'À rattraper chez tes artistes' : 'Sorties récentes'), h('p', {}, part ? 'Des albums que tu ne sembles pas avoir écoutés. Si tu en connais un, clique sur sa croix : un autre prendra sa place.' : 'Des artistes que tu ne suis pas encore.'))); }
+    const c = s.id + masques.has(s.id) + (s.feat ? s.feat.length : '') + D + (s.pourquoi || ''); if (!cartes.has(c)) cartes.set(c, carte(s)); N.push(cartes.get(c));
   }
   if (!N.length) N.push(D ? h('div', { className: 'vide' }, h('h3', {}, 'Pas encore de découvertes'), h('p', {}, 'Clique sur « Copier mon profil musical », puis colle-le dans ta conversation avec Claude. Il s’en servira pour préparer une sélection chaque vendredi.'))
     : h('div', { className: 'vide' }, h('h3', {}, 'Rien de neuf sur cette période'), h('p', {}, $('barre').hidden ? 'Élargis la période ou réactive des types de sorties.' : 'La recherche est en cours, les sorties apparaîtront ici au fur et à mesure.')));
@@ -338,7 +378,7 @@ async function ouvrir(force = false) {
 $('redir').textContent = REDIR; $('choix').open = matchMedia('(min-width:900px)').matches;
 $('copredir').onclick = e => copier(REDIR, e.currentTarget);
 $('okcid').onclick = () => { const v = $('cid').value.trim(); if (!/^[0-9a-f]{32}$/i.test(v)) { $('errcid').textContent = 'Un Client ID compte 32 caractères, des chiffres et des lettres de a à f. Vérifie la copie.'; return; } $('errcid').textContent = ''; ecrit('cid', v); montrer('connexion'); };
-$('entrer').onclick = () => connecter(); $('autrecid').onclick = () => { $('cid').value = lit('cid', ''); montrer('reglage'); };
+$('entrer').onclick = $('autoriser').onclick = () => connecter(); $('autrecid').onclick = () => { $('cid').value = lit('cid', ''); montrer('reglage'); };
 $('sortir').onclick = () => deconnecter('Tu es déconnecté sur cet appareil.');
 $('cherche').oninput = dessinerListes; $('masques').onchange = dessiner;
 $('jours').value = lit('jours', '14'); $('jours').onchange = e => { ecrit('jours', e.target.value); dessiner(); };
