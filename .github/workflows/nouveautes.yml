@@ -1,0 +1,31 @@
+name: Playlist Nouveautés
+on:
+  schedule:
+    - cron: "23 5 * * *"   # chaque jour, 6 h 23 en hiver et 7 h 23 en été à Paris
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: nouveautes
+jobs:
+  playlist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: etat
+          key: etat-${{ github.run_id }}
+          restore-keys: etat-
+      - id: playlist
+        run: python3 outils/auto.py
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          GARDER_JOURS: ${{ vars.GARDER_JOURS }}
+      - if: always() && hashFiles('etat/etat.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: etat
+          key: etat-${{ github.run_id }}-${{ github.run_attempt }}

@@ -38,7 +38,7 @@ async function valide() {
   try { await renouv; } catch (e) { if (e.code >= 400 && e.code < 500) e.code = 401; throw e; }
 }
 function deconnecter(msg) { balayage++; jeton = null; ecrit('jeton', null); montrer('connexion'); etat(msg || ''); $('barre').hidden = true; }
-const montrer = n => { for (const i of ['reglage', 'connexion', 'appli']) $(i).hidden = i !== n; $('compte').hidden = n !== 'appli'; };
+const montrer = n => { for (const i of ['reglage', 'connexion', 'appli', 'automatique']) $(i).hidden = i !== n; $('compte').hidden = n !== 'appli'; };
 
 /* ---------- Appels à Spotify : un à la fois, espacés ----------
    Spotify limite ses adresses par groupes et ne publie pas ses plafonds. Une pause demandée ne bloque
@@ -290,7 +290,9 @@ function toast(t, annuler) {
 }
 /* Mise à jour de la playlist : albums et EP en entier, un titre par single, jamais deux fois la même sortie (même si tu la retires) */
 let synchro = lit('synchro', {});         // id sortie -> { u: [titres], d: date de sortie }
-const dejaMis = s => { if (emission(s) || s.rattrapage) return true; const x = synchro[s.id] || synchro[idConnu(s)]; return !!x && (Array.isArray(x.u) || genre(s) !== 'album'); };   // avant, un album n'apportait qu'un titre : à compléter
+const dejaMis = s => { if (emission(s) || s.rattrapage) return true; const x = synchro[s.id] || synchro[idConnu(s)], c = contenu.get(lit('nouveautes', '')) || contenu.get((listes.find(p => p.nom === NOM_LISTE && p.mienne) || {}).id);
+  if (c && idConnu(s) && (c.a[idConnu(s)] || 0) >= (genre(s) === 'album' ? s.n : 1)) return true;        // déjà mis, par exemple par la version automatique
+  return !!x && (Array.isArray(x.u) || genre(s) !== 'album'); };   // avant, un album n'apportait qu'un titre : à compléter
 async function majNouveautes(discret) {
   const b = $('tout'); if (b.disabled) return; b.disabled = true; b.textContent = 'Mise à jour…';
   const fait = [], neufs = []; let souci = '', otes = 0;
@@ -368,8 +370,8 @@ function statut(s) {
   return [ok.length && 'Déjà dans ' + ok.join(', '), ...part].filter(Boolean).join(' ; ');
 }
 const statuts = (L = affichees()) => { for (const s of L) { const e = $('f-' + s.id); if (e) e.textContent = statut(s); } };
-const suivies = () => [...new Set([...choisies(), ...listes.filter(p => p.id === lit('nouveautes', ''))])];
-const precharger = () => Promise.all(suivies().map(p => dedans(p).catch(() => {}))).then(() => statuts());   // le premier ajout n'a plus à attendre
+const suivies = () => [...new Set([...choisies(), ...listes.filter(p => p.id === lit('nouveautes', '') || (p.nom === NOM_LISTE && p.mienne))])];
+const precharger = () => Promise.all(suivies().map(p => dedans(p).catch(() => {}))).then(() => { statuts(); libelleTout(); });   // le premier ajout n'a plus à attendre
 const cartes = new Map();                 // évite de recréer une carte (et son lecteur) pendant le balayage
 let signature = '';
 function dessiner() {
@@ -412,6 +414,29 @@ async function copierProfil(b) {
   } catch (e) { b.textContent = av; b.disabled = false; const m = explique(e); if (m) toast(m); }
 }
 
+/* ---------- Clé pour la version automatique ----------
+   Le Client secret ne sert qu'ici : il reste dans cet onglet, le temps de l'aller-retour chez Spotify, puis il est effacé. */
+const PORTEE_AUTO = 'user-follow-read playlist-read-private playlist-modify-private playlist-modify-public';
+function montrerAuto() { balayage++; montrer('automatique'); $('aid').value ||= lit('cid', ''); etat(''); $('barre').hidden = true; scrollTo(0, 0); }
+$('aok').onclick = () => {
+  const id = $('aid').value.trim(), sec = $('asec').value.trim(), hexa = /^[0-9a-f]{32}$/i;
+  if (!hexa.test(id) || !hexa.test(sec)) { $('aerr').textContent = 'Le Client ID et le Client secret comptent chacun 32 caractères, des chiffres et des lettres de a à f.'; return; }
+  const st = b64(crypto.getRandomValues(new Uint8Array(16)));
+  try { sessionStorage.setItem('nv.auto', JSON.stringify({ id, sec, st })); } catch { $('aerr').textContent = 'Ton navigateur bloque le stockage temporaire. Essaie hors navigation privée.'; return; }
+  location.assign(ACC + '/authorize?' + new URLSearchParams({ client_id: id, response_type: 'code', redirect_uri: REDIR, state: st, scope: PORTEE_AUTO, show_dialog: 'true' }));
+};
+async function finirAuto(q, m) {
+  montrerAuto(); $('aid').value = m.id;
+  if (q.has('error')) { $('aerr').textContent = 'L’autorisation n’a pas été donnée. Tu peux réessayer.'; return; }
+  try {
+    const x = await fetch(ACC + '/api/token', { method: 'POST', headers: { Authorization: 'Basic ' + btoa(m.id + ':' + m.sec) }, body: new URLSearchParams({ grant_type: 'authorization_code', code: q.get('code'), redirect_uri: REDIR }) }), d = await x.json();
+    if (!x.ok || !d.refresh_token) throw new Error(d.error_description || d.error || 'réponse inattendue');
+    $('acle').value = d.refresh_token; $('afin').hidden = false; $('afin').scrollIntoView({ block: 'center' });
+  } catch (e) { $('aerr').textContent = 'Spotify a refusé : ' + e.message + '. Vérifie le Client secret.'; }
+}
+$('acop').onclick = e => copier($('acle').value, e.currentTarget);
+addEventListener('hashchange', () => { if (location.hash === '#automatique') montrerAuto(); });
+
 /* ---------- Démarrage ---------- */
 async function chargerListes() {
   const avant = new Map(listes.map(p => [p.id, p.snap]));
@@ -452,6 +477,9 @@ $('actu').onclick = () => ouvrir(true); $('profil').onclick = e => copierProfil(
 
 (async () => {
   const q = new URLSearchParams(location.search);
+  let m = null; try { m = JSON.parse(sessionStorage.getItem('nv.auto')); sessionStorage.removeItem('nv.auto'); } catch { /* rien */ }
+  if (m && (q.has('code') || q.has('error')) && q.get('state') === m.st) { history.replaceState(null, '', REDIR + '#automatique'); await finirAuto(q, m); return; }
+  if (location.hash === '#automatique') { montrerAuto(); return; }
   if (q.has('code') || q.has('error')) {
     const p = lit('pkce', null); history.replaceState(null, '', REDIR); ecrit('pkce', null);
     if (q.has('error') || !p || p.st !== q.get('state')) { montrer(lit('cid', '') ? 'connexion' : 'reglage'); etat(q.get('error') === 'access_denied' ? 'Tu as refusé l’accès. Tu peux réessayer.' : 'La connexion n’a pas abouti. Réessaie.'); return; }
