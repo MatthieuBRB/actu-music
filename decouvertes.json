@@ -311,6 +311,226 @@
    "type": "album"
   },
   {
+   "artiste": "Georgio",
+   "titre": "Héra",
+   "date": "2016-11-04",
+   "titres": 13,
+   "incontournable": true,
+   "raison": "Son deuxième album : du rap parisien introspectif. Proche de Nekfeu, Orelsan et Vald.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/946fcd437c998275dafb31f3497172ac/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Caballero & JeanJass",
+   "titre": "Double Hélice 2",
+   "date": "2017-05-12",
+   "titres": 16,
+   "incontournable": true,
+   "raison": "Le duo bruxellois, entre technique et humour. Proche de Nekfeu et Vald.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/aa0f2a3f522ea12e55b2c277abc787a1/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Lefa",
+   "titre": "Monsieur Fall",
+   "date": "2016-01-29",
+   "titres": 18,
+   "incontournable": true,
+   "raison": "Le premier album solo de cet ancien membre de la Sexion d'Assaut.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/2822702b5f41d54aa53bd14b2dfb15cc/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Jazzy Bazz",
+   "titre": "Nuit",
+   "date": "2018-09-07",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Rap parisien nocturne d'un membre de L'Entourage, le collectif de Nekfeu.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/31a0064caa8bd5055a4ee7cbebbda1df/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Damso",
+   "titre": "Ipséité",
+   "date": "2017-04-29",
+   "titres": 14,
+   "incontournable": true,
+   "raison": "Son deuxième album, devenu une référence du rap belge.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/79ba3cd515942d1dc62f49f859a374fd/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Casseurs Flowters",
+   "titre": "Orelsan et Gringe sont les Casseurs Flowters",
+   "date": "2013-11-18",
+   "titres": 18,
+   "incontournable": true,
+   "raison": "Le duo d'Orelsan et Gringe : un album qui raconte une journée de deux glandeurs.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/07f3a77386f9d076395dc7782f3f1c9e/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Kanye West",
+   "titre": "My Beautiful Dark Twisted Fantasy",
+   "date": "2010-11-22",
+   "titres": 13,
+   "incontournable": true,
+   "raison": "Souvent cité parmi les meilleurs albums de rap des années 2010. Proche de Travis Scott et A$AP Rocky.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/742aba8510ba803bea51d304cf2ca786/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "J. Cole",
+   "titre": "KOD",
+   "date": "2018-04-20",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Un album court, construit autour des addictions. Proche de Logic et Kendrick Lamar.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/4ed078e752d9686414b3efc5190e2c82/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "JID",
+   "titre": "DiCaprio 2",
+   "date": "2018-12-04",
+   "titres": 14,
+   "incontournable": true,
+   "raison": "Rappeur d'Atlanta au débit très rapide, signé chez Dreamville, le label de J. Cole. Proche de Logic.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/488ca38af2bce52954ff6e0d9296592f/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Avicii",
+   "titre": "True",
+   "date": "2013-09-16",
+   "titres": 10,
+   "incontournable": true,
+   "raison": "Son premier album, avec « Wake Me Up » et « Hey Brother ». Proche d'Alan Walker et Kygo.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/ec97306735b46ec334e0ce562290775b/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Digitalism",
+   "titre": "Idealism",
+   "date": "2007-06-11",
+   "titres": 17,
+   "incontournable": true,
+   "raison": "Duo électro allemand entre rock et French touch. Proche de Daft Punk et The Toxic Avenger.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/fa3d8cb626508dad1f7f3917c97a30c7/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "The Chemical Brothers",
+   "titre": "Surrender",
+   "date": "1999-06-22",
+   "titres": 11,
+   "incontournable": true,
+   "raison": "Big beat britannique, avec « Hey Boy Hey Girl ». Proche de Daft Punk.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/269d141e05d38d3bad414f16b8f047fe/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Perturbator",
+   "titre": "Dangerous Days",
+   "incontournable": true,
+   "raison": "Synthwave sombre d'un Français, dans la lignée de Carpenter Brut.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/d0156c44f6e215698a6deca817c07fe5/500x500-000000-80-0-0.jpg",
+   "titres": 13,
+   "type": "album",
+   "date": "2014-06-17"
+  },
+  {
+   "artiste": "Clean Bandit",
+   "titre": "New Eyes",
+   "date": "2014-06-02",
+   "titres": 13,
+   "incontournable": true,
+   "raison": "Pop électro avec violons, dont « Rather Be ». Proche d'Ofenbach et Kygo.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/0dbc84970a37a92cbdf2909013ffee1f/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Bastille",
+   "titre": "All This Bad Blood",
+   "date": "2013-11-25",
+   "titres": 25,
+   "incontournable": true,
+   "raison": "La version enrichie de leur premier album, avec « Pompeii ». Proche d'Imagine Dragons.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/2c9448000e49a026ea151de606b0d46c/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Hollywood Undead",
+   "titre": "Swan Songs",
+   "date": "2008-02-09",
+   "titres": 14,
+   "incontournable": true,
+   "raison": "Leur premier album, entre rap et rock alternatif. Proche de Linkin Park et STARSET.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/ce461a9aec1f5ded4c331649f944fbac/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Nothing More",
+   "titre": "SPIRITS",
+   "date": "2022-10-14",
+   "titres": 13,
+   "incontournable": true,
+   "raison": "Rock alternatif puissant et moderne. Proche de STARSET et Three Days Grace.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/45d521e1ce4ed754534491616fc10352/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Måneskin",
+   "titre": "Teatro d'ira - Vol. I",
+   "date": "2021-03-19",
+   "titres": 8,
+   "incontournable": true,
+   "raison": "Le rock italien de leur victoire à l'Eurovision 2021. Proche de Twenty One Pilots.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c597e4485f992fd3fdb43deba021e1cb/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Mike Shinoda",
+   "titre": "Post Traumatic",
+   "date": "2018-06-15",
+   "titres": 16,
+   "incontournable": true,
+   "raison": "L'album solo du cofondateur de Linkin Park.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/9c3170c292bfb04eb9bb2ac146901dee/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Darren Korb",
+   "titre": "Hades: Original Soundtrack",
+   "incontournable": true,
+   "raison": "La bande originale du jeu Hades, entre rock et guitares acoustiques. Proche de Lorien Testard.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/be42451cfbb5b2b76a2af9b74c2eaa3f/500x500-000000-80-0-0.jpg",
+   "titres": 30,
+   "type": "album",
+   "date": "2020-09-16"
+  },
+  {
+   "artiste": "Christopher Larkin",
+   "titre": "Hollow Knight (Original Soundtrack)",
+   "incontournable": true,
+   "raison": "La bande originale du jeu Hollow Knight, orchestrale et mélancolique. Proche de Lorien Testard.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/ae941846e4fcc58ec712bdf929254765/500x500-000000-80-0-0.jpg",
+   "titres": 26,
+   "type": "album",
+   "date": "2017-02-10"
+  },
+  {
+   "artiste": "Bloodywood",
+   "titre": "Rakshak",
+   "incontournable": true,
+   "raison": "Metal indien qui mêle instruments traditionnels et rap. Proche de BABYMETAL.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/511feb5626e6817532f7efac9a3a1638/500x500-000000-80-0-0.jpg",
+   "titres": 10,
+   "type": "album",
+   "date": "2022-07-27"
+  },
+  {
    "artiste": "Anyma",
    "titre": "Genesys",
    "date": "2023-08-11",
@@ -509,6 +729,26 @@
    "raison": "Techno mélodique du Français Joachim Pastor.",
    "img": "https://cdn-images.dzcdn.net/images/cover/aa77e1e6d75508e67de55f5ef8797af2/500x500-000000-80-0-0.jpg",
    "type": "album"
+  },
+  {
+   "artiste": "Bring Me The Horizon",
+   "titre": "That's The Spirit",
+   "date": "2015-09-11",
+   "titres": 11,
+   "rattrapage": true,
+   "raison": "L'album où le groupe passe du metalcore à un rock plus mélodique.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/dd6af81a0d098fdd32e824fd43f2635d/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "S-Crew",
+   "titre": "Destins liés",
+   "date": "2016-06-18",
+   "titres": 16,
+   "rattrapage": true,
+   "raison": "Le deuxième album du groupe de Nekfeu, Framal, 2zer et Mekra.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/e4066e258e4fc78959a8a39675dbb96c/500x500-000000-80-0-0.jpg",
+   "type": "album"
   }
  ],
  "proposes": [
@@ -534,5 +774,29 @@
   "league of legends|warsongs",
   "kendrick lamar|to pimp a butterfly",
   "todiefor|cross øver"
+ ],
+ "incontournables": [
+  "Georgio",
+  "Caballero & JeanJass",
+  "Lefa",
+  "Jazzy Bazz",
+  "Damso",
+  "Casseurs Flowters",
+  "Kanye West",
+  "J. Cole",
+  "JID",
+  "Avicii",
+  "Digitalism",
+  "The Chemical Brothers",
+  "Perturbator",
+  "Clean Bandit",
+  "Bastille",
+  "Hollywood Undead",
+  "Nothing More",
+  "Måneskin",
+  "Mike Shinoda",
+  "Darren Korb",
+  "Christopher Larkin",
+  "Bloodywood"
  ]
 }

@@ -91,7 +91,10 @@ function explique(e) {
 }
 
 for (const k of ['cache', 'synchro', 'usage', 'plafond', 'auto', 'menage', 'types', 'jours', 'v8']) ecrit(k, null);   // restes de l'ancien onglet « Mes artistes »
-const faits = lit('faits', {}), masques = new Set(lit('masques', []));
+/* La croix veut dire « pas intéressé ». Les cartes masquées avant ce changement sont simplement retirées (remise à zéro du 18/12/2026) */
+if (lit('nonmerci', null) === null) { ecrit('retires', lit('masques', [])); ecrit('masques', null); ecrit('nonmerci', []); }
+const faits = lit('faits', {}), masques = new Set(lit('nonmerci', [])), retires = new Set(lit('retires', []));
+const pasArt = s => s.inc && masques.has('pa:' + plat(s.art)), masque = s => masques.has(s.id) || pasArt(s);   // pour un album incontournable, c'est l'artiste qui n'intéresse pas
 const allege = a => ({ id: a.id, nom: a.name, art: a.artists.map(x => x.name).join(', '), date: a.release_date, n: a.total_tracks, type: a.album_type, img: ((a.images || []).find(i => i.width && i.width <= 320) || (a.images || [])[0] || {}).url || '', url: (a.external_urls || {}).spotify || 'https://open.spotify.com/album/' + a.id });
 const genre = s => s.type === 'album' || s.n >= 4 ? 'album' : 'single';
 /* Émissions de radio et mix publiés comme des albums : signalés, et laissés de côté par « Tout cocher » */
@@ -99,7 +102,7 @@ const emission = s => s.n > 3 && /\b(episode|épisode|radio ?show|dj mix|mixed b
 const libelle = s => emission(s) ? 'Émission ou mix' : s.type === 'album' ? 'Album' : s.n >= 4 ? 'EP' : 'Single';
 /* ---------- Découvertes : liste préparée chaque semaine, retrouvée sur Spotify ---------- */
 const trouve = lit('trouve', {});
-const cleAlb = (art, t) => plat(art) + '|' + plat(t), RATTRAPAGE = 8;
+const cleAlb = (art, t) => plat(art) + '|' + plat(t), RATTRAPAGE = 8;   // albums montrés par partie
 async function idSpotify(s) {              // une découverte n'est cherchée sur Spotify que lorsque tu t'en sers
   if (!s.cle) return s.id; const m = trouve[s.cle]; if (m && m.id) return m.id;
   for (const q of [`album:"${s.nom}" artist:"${s.art}"`, `${s.art} ${s.nom}`]) {
@@ -156,11 +159,13 @@ const artisteConnu = d => d.rattrapage || /^Tu l.écoutes/.test(d.famille || '')
 function listeDecouv() {
   const S = new Set(suivis.map(a => plat(a.name))), L = [];
   for (const d of decouv ? decouv.items : []) {
-    if (d.rattrapage ? connu(d) : S.has(plat(d.artiste))) continue;
-    const cle = cleAlb(d.artiste, d.titre), t = trouve[cle] || {}, n = d.rattrapage ? possedes(d) : 0, v = t.id && masques.has(t.id);
-    if (v) masques.add('d:' + cle);       // masqué avec une version précédente du site
+    const ancien = d.rattrapage || d.incontournable;
+    if (ancien ? connu(d) : S.has(plat(d.artiste))) continue;     // album déjà dans ta bibliothèque, ou sortie d'un artiste suivi (déjà dans « Nouveautés »)
+    const cle = cleAlb(d.artiste, d.titre), t = trouve[cle] || {}, n = ancien ? possedes(d) : 0;
+    if (t.id && retires.has(t.id)) continue;   // masqué avec une version plus ancienne du site
+    if (retires.has('d:' + cle)) continue;
     L.push({ id: 'd:' + cle, cle, nom: d.titre, art: d.artiste, date: d.date, n: t.n || d.titres || 1, type: d.type === 'album' ? 'album' : 'single', img: d.img || t.img || '',
-      rattrapage: !!d.rattrapage, connu: artisteConnu(d), famille: d.rattrapage ? '' : d.famille, pourquoi: d.raison + (n ? ` Tu en as déjà ${pluriel(n, 'titre')}.` : ''), source: d.source });
+      rattrapage: !!ancien, inc: !!d.incontournable, connu: artisteConnu(d) || S.has(plat(d.artiste)), famille: ancien ? '' : d.famille, pourquoi: d.raison + (n ? ` Tu en as déjà ${pluriel(n, 'titre')}.` : ''), source: d.source });
   }
   return L;
 }
@@ -277,14 +282,15 @@ async function nettoyer() {
 
 /* ---------- Affichage ---------- */
 function affichees() {                    // deux onglets : artistes à découvrir, et artistes que tu connais déjà
-  const voir = $('masques').checked, L = listeDecouv().filter(s => s.connu === (vue === 'connus') && (voir || !masques.has(s.id)));
+  const voir = $('masques').checked, L = listeDecouv().filter(s => s.connu === (vue === 'connus') && (voir || !masque(s)));
   return [...L.filter(s => !s.rattrapage), ...L.filter(s => s.rattrapage).slice(0, voir ? 99 : RATTRAPAGE)];
 }
 const ouverts = new Map();                // id -> { liste } : ce que l'utilisateur a déplié
 function carte(s) {
   const o = ouverts.get(s.id) || {}, n = s.n;
   const bAj = h('button', { className: 'fort', on: () => clicAjout(bAj, () => titres(s)) }, n === 1 ? 'Ajouter' : `Ajouter les ${n} titres`);
-  const cache = masques.has(s.id), bMasq = h('button', { className: cache ? '' : 'croix', title: cache ? '' : s.rattrapage ? 'Je le connais déjà' : 'Masquer', 'aria-label': `${cache ? 'Réafficher' : s.rattrapage ? 'Je connais déjà' : 'Masquer'} ${s.nom}`, on: () => { cache ? masques.delete(s.id) : masques.add(s.id); ecrit('masques', [...masques].slice(-3000)); dessiner(); } }, cache ? 'Réafficher' : '×');
+  const cache = masque(s), bMasq = h('button', { className: cache ? '' : 'croix', title: cache ? '' : 'Pas intéressé', 'aria-label': `${cache ? 'Réafficher' : 'Pas intéressé par'} ${s.inc ? s.art : s.nom}`,
+    on: () => { const k = ['pa:' + plat(s.art)]; if (cache) { masques.delete(s.id); if (s.inc) masques.delete(k[0]); } else { masques.add(s.id); if (s.inc) masques.add(k[0]); } ecrit('nonmerci', [...masques].slice(-3000)); dessiner(); } }, cache ? 'Réafficher' : '×');
   const extra = h('div', { className: 'large' });
   const basc = k => { ouverts.set(s.id, { ...(ouverts.get(s.id) || {}), [k]: !(ouverts.get(s.id) || {})[k] }); remplir(); };
   const remplir = async () => {
@@ -330,11 +336,16 @@ function dessiner() {
   $('acces').hidden = !jeton || (jeton.s || '').includes('user-library-read');
   $('intro').textContent = C ? 'Des artistes que tu suis ou que tu as déjà dans ta bibliothèque.' : decouv && decouv.intro && L.length ? decouv.intro : '';
   panneau();
-  const sig = vue + L.map(s => s.id + masques.has(s.id) + (s.pourquoi || '')).join(); if (sig === signature && L.length) { statuts(L); return; } signature = sig;
+  const sig = vue + L.map(s => s.id + masque(s) + (s.pourquoi || '')).join(); if (sig === signature && L.length) { statuts(L); return; } signature = sig;
   const N = []; let part = null;
   for (const s of L) {
-    if (C && s.rattrapage !== part) { part = s.rattrapage; N.push(h('div', { className: 'partie' }, h('h2', {}, part ? 'Albums à rattraper' : 'Sorties récentes'), h('p', {}, part ? 'Tu ne sembles pas les avoir écoutés. Si tu en connais un, clique sur sa croix : un autre prendra sa place.' : 'Tu écoutes ces artistes sans les suivre : leurs sorties ne vont donc pas dans « Nouveautés ».'))); }
-    const c = s.id + masques.has(s.id) + (s.pourquoi || ''); if (!cartes.has(c)) cartes.set(c, carte(s)); N.push(cartes.get(c));
+    if (s.rattrapage !== part) {
+      part = s.rattrapage;
+      const [t, p] = !part ? ['Sorties récentes', C ? 'Tu écoutes ces artistes sans les suivre : leurs sorties ne vont donc pas dans « Nouveautés ».' : 'Sorties de ces dernières semaines, d’artistes proches de tes goûts.']
+        : C ? ['Albums à rattraper', 'Des albums de tes artistes que tu ne sembles pas avoir écoutés.'] : ['Albums incontournables', 'Le meilleur point d’entrée d’artistes proches de tes goûts, quelle que soit l’année.'];
+      N.push(h('div', { className: 'partie' }, h('h2', {}, t), h('p', {}, p + ' La croix veut dire « pas intéressé » : la carte ne reviendra plus, et une autre prendra sa place.')));
+    }
+    const c = s.id + masque(s) + (s.pourquoi || ''); if (!cartes.has(c)) cartes.set(c, carte(s)); N.push(cartes.get(c));
   }
   if (!N.length) N.push(h('div', { className: 'vide' }, h('h3', {}, 'Rien à afficher ici pour le moment'), h('p', {}, 'La prochaine sélection arrive vendredi.')));
   for (let i = 0; i < N.length; i++) if (g.children[i] !== N[i]) g.insertBefore(N[i], g.children[i] || null);
@@ -417,7 +428,7 @@ $('cherche').oninput = dessinerListes; $('masques').onchange = dessiner;
 $('propre').onclick = nettoyer;
 document.querySelectorAll('[data-vue]').forEach(b => { b.onclick = () => { vue = b.dataset.vue; document.querySelectorAll('[data-vue]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); dessiner(); }; });
 $('lotadd').onclick = ajouterLot; $('lotnon').onclick = () => { coches.clear(); majLot(); };
-$('lottous').onclick = () => { for (const s of affichees()) if (!emission(s) && !masques.has(s.id)) coches.set(s.id, s); majLot(); };
+$('lottous').onclick = () => { for (const s of affichees()) if (!emission(s) && !masque(s)) coches.set(s.id, s); majLot(); };
 $('profil').onclick = e => copierProfil(e.currentTarget);
 
 (async () => {
