@@ -1,0 +1,523 @@
+{
+ "id": "2026-12-16",
+ "du": "2026-12-09",
+ "au": "2026-12-16",
+ "une": {
+  "titre": "BioShock, The Witcher 4, KOTOR : les Game Awards ressortent les grandes licences",
+  "texte": "La cérémonie du 10 décembre a sacré GTA VI, mais ce sont les annonces qui resteront : deux BioShock d’un coup, un long trailer de The Witcher 4, le retour du remake de KOTOR et un premier aperçu de Persona 6. Côté sorties, Path of Exile 2 passe en version finale et devient gratuit.",
+  "yt": "MY6Kkd5XR3Q",
+  "legende": "BioShock Memento Mori, premier teaser",
+  "chaine": "BioShock",
+  "img": "img/une-MY6Kkd5XR3Q.jpg"
+ },
+ "sorties": [
+  {
+   "nom": "Attack on Titan 3",
+   "date": "2026-12-10",
+   "genre": "Action",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series",
+    "Switch 2"
+   ],
+   "texte": "Koei Tecmo reprend les combats aériens contre les titans. L’accueil est tiède, chez la presse comme chez les joueurs.",
+   "yt": "y5RG0Cg9Xvg",
+   "chaine": "PlayStation",
+   "img": "img/y5RG0Cg9Xvg.jpg",
+   "joueurs": {
+    "note": 6.2,
+    "avis": 57,
+    "url": "https://www.metacritic.com/game/attack-on-titan-3/"
+   },
+   "presse": 73
+  },
+  {
+   "nom": "Professeur Layton et le Nouveau Monde à vapeur",
+   "date": "2026-12-10",
+   "genre": "Énigmes",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Switch",
+    "Switch 2"
+   ],
+   "texte": "Le professeur et Luke reprennent du service chez Level-5 pour une nouvelle enquête à base d’énigmes.",
+   "yt": "rC88zya7Ozg",
+   "chaine": "LEVEL5ch【公式】",
+   "img": "img/rC88zya7Ozg.jpg",
+   "joueurs": {
+    "note": 7.8,
+    "avis": 29,
+    "url": "https://www.metacritic.com/game/professor-layton-and-the-new-world-of-steam/"
+   }
+  },
+  {
+   "nom": "Stage Tour",
+   "date": "2026-12-10",
+   "genre": "Rythme",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series",
+    "Switch 2"
+   ],
+   "texte": "RedOctane, l’éditeur du premier Guitar Hero, revient au jeu musical. La presse suit, les premiers joueurs beaucoup moins.",
+   "yt": "kyawsvqy1rw",
+   "chaine": "PlayStation",
+   "img": "img/kyawsvqy1rw.jpg",
+   "joueurs": {
+    "note": 4.9,
+    "avis": 42,
+    "url": "https://www.metacritic.com/game/stage-tour/"
+   },
+   "presse": 79
+  },
+  {
+   "nom": "Path of Exile 2",
+   "date": "2026-12-11",
+   "genre": "Action-RPG",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "texte": "Fin de deux ans d’accès anticipé : la version 1.0 est là et le jeu devient gratuit.",
+   "yt": "NpK-q2hoazc",
+   "fort": true,
+   "chaine": "Path of Exile",
+   "img": "img/NpK-q2hoazc.jpg",
+   "joueurs": {
+    "note": 8.0,
+    "avis": 87,
+    "url": "https://www.metacritic.com/game/path-of-exile-2/"
+   }
+  },
+  {
+   "nom": "Hollow Knight: Silksong – Sea of Sorrow",
+   "date": "2026-12-11",
+   "genre": "Extension",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "PS4",
+    "Xbox Series",
+    "Xbox One",
+    "Switch",
+    "Switch 2"
+   ],
+   "texte": "Première extension de Silksong, sur un thème marin. C’est la mieux notée de la semaine par les joueurs.",
+   "yt": "-8STvr0068I",
+   "fort": true,
+   "chaine": "PlayStation",
+   "img": "img/-8STvr0068I.jpg",
+   "joueurs": {
+    "note": 9.0,
+    "avis": 66,
+    "url": "https://www.metacritic.com/game/hollow-knight-silksong-sea-of-sorrow/"
+   }
+  },
+  {
+   "nom": "Silver Palace",
+   "date": "2026-12-14",
+   "genre": "Action-RPG",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Mobile"
+   ],
+   "texte": "Enquêtes et combats en temps réel dans une ville victorienne. Gratuit, avec système de gacha.",
+   "yt": "RQ8gPbNV74k",
+   "chaine": "Silver Palace",
+   "img": "img/RQ8gPbNV74k.jpg"
+  },
+  {
+   "nom": "Frostpunk 2: The Surge",
+   "date": "2026-12-14",
+   "genre": "Extension",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "texte": "Troisième et dernière grande extension du city-builder polaire : automatisation de la ville et énergie des tempêtes.",
+   "yt": "6CrZkw6XRbQ",
+   "chaine": "11 bit studios",
+   "img": "img/6CrZkw6XRbQ.jpg"
+  },
+  {
+   "nom": "Dome Keeper",
+   "date": "2026-12-14",
+   "genre": "Roguelike",
+   "plateformes": [
+    "PS5",
+    "Switch"
+   ],
+   "texte": "On mine sous son dôme, puis on le défend. L’indé déjà sorti sur PC arrive sur consoles.",
+   "yt": "HzIMwM8nJBw",
+   "chaine": "PlayStation",
+   "img": "img/HzIMwM8nJBw.jpg"
+  },
+  {
+   "nom": "Yooka-Laylee and the Impossible Lair: Definitive Edition",
+   "date": "2026-12-15",
+   "genre": "Plateforme",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Switch 2"
+   ],
+   "texte": "Version améliorée, jusqu’à 120 images par seconde sur consoles. Mise à niveau gratuite si tu as déjà le jeu en numérique.",
+   "yt": "b9_LPM4Enfs",
+   "chaine": "Playtonic",
+   "img": "img/b9_LPM4Enfs.jpg"
+  },
+  {
+   "nom": "Sanitarium Enhanced",
+   "date": "2026-12-15",
+   "genre": "Aventure",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "PS4",
+    "Xbox Series"
+   ],
+   "texte": "Le classique de l’horreur psychologique de 1998, modernisé. Version Switch prévue plus tard.",
+   "yt": "rsCm5RROGnw",
+   "chaine": "Gematsu",
+   "img": "img/rsCm5RROGnw.jpg"
+  },
+  {
+   "nom": "Defilade",
+   "date": "2026-12-15",
+   "genre": "Stratégie",
+   "plateformes": [
+    "PC",
+    "Mac"
+   ],
+   "texte": "Stratégie en temps réel moderne à trois factions, avec une infanterie qui se débrouille seule. Accès anticipé, démo disponible.",
+   "yt": "6vlQUZA251I",
+   "chaine": "Defilade-RTS",
+   "img": "img/6vlQUZA251I.jpg"
+  },
+  {
+   "nom": "Sandcastle",
+   "date": "2026-12-15",
+   "genre": "Bac à sable",
+   "plateformes": [
+    "PC"
+   ],
+   "texte": "Construire des châteaux de sable, sans chrono ni objectif. Le petit jeu calme de la semaine, avec une démo.",
+   "yt": "kMzj_I9V8TI",
+   "chaine": "Indie Games Hub",
+   "img": "img/kMzj_I9V8TI.jpg"
+  },
+  {
+   "nom": "Nioh 3: Bloody Insurrection",
+   "date": "2026-12-17",
+   "genre": "Extension",
+   "plateformes": [
+    "PC",
+    "PS5"
+   ],
+   "texte": "Deuxième extension du jeu d’action de Team Ninja.",
+   "yt": "PQQDar9go9g",
+   "chaine": "PlayStation",
+   "img": "img/PQQDar9go9g.jpg"
+  },
+  {
+   "nom": "The Precinct",
+   "date": "2026-12-17",
+   "genre": "Action",
+   "plateformes": [
+    "Switch 2"
+   ],
+   "texte": "Le bac à sable policier, en ville et vu de dessus, débarque sur Switch 2.",
+   "yt": "9F0A8m75Bcs",
+   "chaine": "Kwalee Gaming",
+   "img": "img/9F0A8m75Bcs.jpg"
+  }
+ ],
+ "trailers": [
+  {
+   "nom": "BioShock Memento Mori",
+   "studio": "Lightkeeper",
+   "sortie": "Pas de date",
+   "plateformes": [],
+   "texte": "Premier BioShock inédit depuis 2013, dans une nouvelle cité. Un simple teaser pour l’instant.",
+   "yt": "MY6Kkd5XR3Q",
+   "nouveau": true,
+   "chaine": "BioShock",
+   "img": "img/MY6Kkd5XR3Q.jpg"
+  },
+  {
+   "nom": "BioShock (remake)",
+   "studio": "Certain Affinity, Lightkeeper",
+   "sortie": "Début 2028",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "texte": "Le jeu de 2007 refait de zéro. Il sortira avant Memento Mori.",
+   "yt": "ixlVfiYcFc8",
+   "nouveau": true,
+   "chaine": "XBOX",
+   "img": "img/ixlVfiYcFc8.jpg"
+  },
+  {
+   "nom": "The Witcher 4",
+   "studio": "CD Projekt Red",
+   "sortie": "2028",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "texte": "Trailer cinématique « World on the Brink », avec Ciri et Geralt. Lady Gaga rejoint la distribution.",
+   "yt": "9m71sMCwWFU",
+   "chaine": "The Witcher",
+   "img": "img/9m71sMCwWFU.jpg"
+  },
+  {
+   "nom": "Star Wars: KOTOR Remake",
+   "studio": "Saber Interactive",
+   "sortie": "Date non annoncée",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series",
+    "Switch 2"
+   ],
+   "texte": "Cinq ans après sa première annonce, le remake montre enfin des images. VGC parle de 2027, le studio ne donne pas de date.",
+   "yt": "J2981jRKk0c",
+   "chaine": "PlayStation",
+   "img": "img/J2981jRKk0c.jpg"
+  },
+  {
+   "nom": "Persona 6",
+   "studio": "Atlus",
+   "sortie": "Pas de date",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series",
+    "Switch 2"
+   ],
+   "texte": "Un court teaser glissé dans la vidéo des 30 ans de la série, avec un premier regard sur le héros.",
+   "yt": "DxDmDGZkick",
+   "nouveau": true,
+   "chaine": "Official ATLUS West",
+   "img": "img/DxDmDGZkick.jpg"
+  },
+  {
+   "nom": "Injustice 3",
+   "studio": "NetherRealm",
+   "sortie": "27 avril 2027",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series",
+    "Switch 2"
+   ],
+   "texte": "Retour du jeu de combat DC, avec notamment Batwoman et Constantine.",
+   "yt": "upEs-kMkWqA",
+   "nouveau": true,
+   "chaine": "IGN",
+   "img": "img/upEs-kMkWqA.jpg"
+  },
+  {
+   "nom": "God of War Laufey",
+   "studio": "Santa Monica Studio",
+   "sortie": "20 mai 2027",
+   "plateformes": [
+    "PS5"
+   ],
+   "texte": "Nouveau trailer d’histoire centré sur Faye, l’épouse de Kratos, dans l’au-delà des dieux.",
+   "yt": "wtjGNj3tBtg",
+   "chaine": "PlayStation",
+   "img": "img/wtjGNj3tBtg.jpg"
+  },
+  {
+   "nom": "Armored Core Prisoner’s Vigil",
+   "studio": "FromSoftware",
+   "sortie": "2027",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "texte": "Un épisode tourné vers le multijoueur, où des prisonniers pilotent des mechas.",
+   "yt": "F5d_0lerlL8",
+   "nouveau": true,
+   "chaine": "Bandai Namco Entertainment America",
+   "img": "img/F5d_0lerlL8.jpg"
+  },
+  {
+   "nom": "Resident Evil Veronica",
+   "studio": "Capcom",
+   "sortie": "Automne 2027",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series",
+    "Switch 2"
+   ],
+   "texte": "Deuxième trailer du remake de Code: Veronica, avec Claire Redfield sur l’île de Rockfort.",
+   "yt": "6sOCTAhI3aM",
+   "chaine": "Resident Evil",
+   "img": "img/6sOCTAhI3aM.jpg"
+  },
+  {
+   "nom": "Kingdom Hearts IV",
+   "studio": "Square Enix",
+   "sortie": "Fin 2027",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series",
+    "Switch 2"
+   ],
+   "texte": "Combats de Sora et deux mondes confirmés : le Manoir hanté et Zootopie.",
+   "yt": "FBlKkt0Vj3Y",
+   "chaine": "KINGDOM HEARTS",
+   "img": "img/FBlKkt0Vj3Y.jpg"
+  },
+  {
+   "nom": "Project Sanguis",
+   "studio": "Unbound",
+   "sortie": "Pas de date",
+   "plateformes": [],
+   "texte": "Le prochain jeu d’horreur de Shinji Mikami, père de Resident Evil. Encore très tôt en développement.",
+   "yt": "nrIYwjo7lvs",
+   "nouveau": true,
+   "chaine": "IGN",
+   "img": "img/nrIYwjo7lvs.jpg"
+  },
+  {
+   "nom": "Tainted Grail: A King Foretold",
+   "studio": "Questline",
+   "sortie": "Printemps 2027",
+   "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "texte": "RPG en monde ouvert de 20 à 25 heures, jouable sans connaître le premier. Annoncé le 15 décembre.",
+   "yt": "uSg6vK33jsY",
+   "nouveau": true,
+   "chaine": "IGN",
+   "img": "img/uSg6vK33jsY.jpg"
+  }
+ ],
+ "industrie": [
+  {
+   "titre": "GTA VI repart avec huit trophées",
+   "texte": "Le jeu de Rockstar est élu jeu de l’année et gagne huit de ses neuf nominations. Seule la direction artistique lui échappe, au profit du remake d’Ocarina of Time.",
+   "source": {
+    "nom": "The Loadout",
+    "url": "https://theloadout.com/gta-6-wins-game-of-the-year-and-8-awards-at-the-game-awards-2026"
+   }
+  },
+  {
+   "titre": "Path of Exile 2 frôle le million de joueurs simultanés",
+   "texte": "958 000 personnes connectées en même temps, toutes plateformes confondues, pendant le week-end de lancement. Le record sur Steam monte à environ 682 000.",
+   "source": {
+    "nom": "This Week in Videogames",
+    "url": "https://thisweekinvideogames.com/news/path-of-exile-2-sees-over-958000-concurrent-players-following-1-0-launch/"
+   }
+  },
+  {
+   "titre": "Splitgate : le studio passe de 200 à 25 personnes",
+   "texte": "1047 Games publie un bilan très franc de ses échecs. Son prochain jeu s’achètera une seule fois, sans service en ligne à entretenir.",
+   "source": {
+    "nom": "This Week in Videogames",
+    "url": "https://thisweekinvideogames.com/news/splitgate-developer-1047-games-publishes-postmortem-on-fps-failures/"
+   }
+  },
+  {
+   "titre": "XLGames réduit à une trentaine d’employés",
+   "texte": "ArcheAge Chronicles se serait vendu à environ 120 000 exemplaires en accès anticipé. Sur 210 salariés, 140 ont accepté un départ volontaire.",
+   "source": {
+    "nom": "Massively Overpowered",
+    "url": "https://massivelyop.com/2026/12/15/xlgames-shrinks-to-around-30-employees-and-seems-likely-to-close-after-archeage-chronicles-underperformed"
+   }
+  },
+  {
+   "titre": "2026, deuxième pire année pour l’emploi",
+   "texte": "Le suivi ASGC compte 12 809 licenciements au 7 décembre et en prévoit 13 709 d’ici la fin de l’année. Seule 2024 ferait pire.",
+   "source": {
+    "nom": "GameDev.net",
+    "url": "https://gamedev.net/news/7786-games-are-worth-fighting-for-lets-figure-out-the-path-forward-year-in-review/"
+   }
+  }
+ ],
+ "agenda": [
+  {
+   "date": "2027-01-14",
+   "nom": "Terranigma Remaster"
+  },
+  {
+   "date": "2027-01-14",
+   "nom": "Danganronpa 2×2"
+  },
+  {
+   "date": "2027-01-15",
+   "nom": "Stranger Than Heaven"
+  },
+  {
+   "date": "2027-01-28",
+   "nom": "Metroid Ravenous",
+   "note": "Switch 2, présentation le 7 janvier"
+  },
+  {
+   "date": "2027-01-28",
+   "nom": "Until Dawn 2",
+   "note": "PS5"
+  },
+  {
+   "date": "2027-02-04",
+   "nom": "Metro 2039",
+   "note": "PC, PS5, Xbox Series"
+  },
+  {
+   "date": "2027-03-18",
+   "nom": "The Duskbloods",
+   "note": "Switch 2"
+  },
+  {
+   "date": "2027-04-02",
+   "nom": "Spyro: A Realm Beyond"
+  }
+ ],
+ "sources": [
+  {
+   "nom": "ActuGaming, sorties du 7 décembre",
+   "url": "https://www.actugaming.net/les-sorties-jeux-video-de-la-semaine-du-7-decembre-professeur-layton-path-of-exile-2-dlc-hollow-knight-silksong-840601/"
+  },
+  {
+   "nom": "Goclecd, sorties du 14 décembre",
+   "url": "https://www.goclecd.fr/meilleurs-nouveaux-jeux-semaine-14-20-decembre-news-d/"
+  },
+  {
+   "nom": "Actua, sorties du 14 au 20 décembre",
+   "url": "https://actua.blog/les-sorties-de-la-semaine-du-14-au-20-decembre-2026-silver-palace-frostpunk-2-the-surge-yooka-laylee/"
+  },
+  {
+   "nom": "ActuGaming, résumé des Game Awards",
+   "url": "https://www.actugaming.net/game-awards-2026-resume-toutes-annonces-835505/"
+  },
+  {
+   "nom": "GamesRadar, direct des Game Awards",
+   "url": "https://www.gamesradar.com/news/live/game-awards-2026-live-coverage-everything-announced/"
+  },
+  {
+   "nom": "KOUB, news du 15 décembre",
+   "url": "https://koub.substack.com/p/les-news-du-mardi-15-decembre-2026"
+  },
+  {
+   "nom": "Gematsu, KOTOR Remake",
+   "url": "https://gematsu.com/2026/12/star-wars-knights-of-the-old-republic-remake-re-revealed-for-ps5-xbox-series-switch-2-and-pc"
+  }
+ ]
+}
