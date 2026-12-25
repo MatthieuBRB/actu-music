@@ -1,7 +1,159 @@
 {
- "maj": "2026-12-18",
- "intro": "Sélection du 18 décembre, d’après ton profil musical. Prochaine mise à jour vendredi.",
+ "maj": "2026-12-25",
+ "intro": "Sélection du 25 décembre : semaine calme, mais quelques sorties à écouter.",
  "items": [
+  {
+   "artiste": "Man With A Mission",
+   "titre": "THE CIRCUS",
+   "date": "2026-12-23",
+   "famille": "Jeux vidéo et anime",
+   "raison": "Premier album complet du groupe depuis 2022, avec « 絆ノ奇跡 », le générique de Demon Slayer chanté avec milet. Du rock japonais proche de ONE OK ROCK.",
+   "source": {
+    "nom": "Real Sound",
+    "url": "https://realsound.jp/2026/10/post-2567986.html"
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/a5ea55be5c23eee70a3dbfdbbddcede5/500x500-000000-80-0-0.jpg",
+   "titres": 13,
+   "type": "album"
+  },
+  {
+   "artiste": "DA Uzi",
+   "titre": "WLR",
+   "date": "2026-12-18",
+   "famille": "Scène française",
+   "raison": "Un EP de cinq titres du rappeur de Sevran, dans la lignée de SCH et Werenoi.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/3025b949e2edcfa13f1058f355de0256/500x500-000000-80-0-0.jpg",
+   "titres": 5,
+   "type": "ep"
+  },
+  {
+   "artiste": "Rim'K",
+   "titre": "Azul",
+   "date": "2026-12-17",
+   "famille": "Scène française",
+   "raison": "Nouveau single du rappeur du 113, un mois après Soleil de minuit+. Proche de SCH et Werenoi.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/36e27570045274b8acf38a669ede4190/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "HYDE",
+   "titre": "UN-APEX",
+   "date": "2026-12-23",
+   "famille": "Proche de tes artistes",
+   "raison": "Nouveau single du chanteur de L'Arc~en~Ciel et VAMPS, rock japonais proche de ONE OK ROCK.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/3b2bdf553cd3d1b237ed0cc9737f2d5f/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "Jeezy",
+   "titre": "Abominable",
+   "date": "2026-12-18",
+   "famille": "Proche de tes artistes",
+   "raison": "Dix titres de Jeezy avec Metro Boomin à la production, un son proche de Drake et Travis Scott.",
+   "source": {
+    "nom": "Stupiddope",
+    "url": "https://stupiddope.com/2026/12/new-music-this-week-dec-24-2026/"
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/3304901ac2d81cca293aae403c6cd488/500x500-000000-80-0-0.jpg",
+   "titres": 10,
+   "type": "album"
+  },
+  {
+   "artiste": "The Underachievers",
+   "titre": "The Lords of Flatbush 4",
+   "date": "2026-12-18",
+   "famille": "Proche de tes artistes",
+   "raison": "Le duo de Brooklyn poursuit sa série avec neuf titres de rap new-yorkais, proche de Logic.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/ffa89710ffb85fa38443cf301bc52e72/500x500-000000-80-0-0.jpg",
+   "titres": 9,
+   "type": "album"
+  },
+  {
+   "artiste": "Meek Mill",
+   "titre": "AK47",
+   "date": "2026-12-25",
+   "famille": "Proche de tes artistes",
+   "raison": "Nouveau single du rappeur de Philadelphie, souvent associé à Drake.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/7c6cc770a3585969949578ef7eaef770/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "Manntra",
+   "titre": "Wild Hunt",
+   "date": "2026-12-25",
+   "famille": "Proche de tes artistes",
+   "raison": "Onze titres de metal croate aux accents folk, pour le côté rock lourd de tes écoutes, entre Three Days Grace et BABYMETAL.",
+   "source": {
+    "nom": "Metal Injection",
+    "url": "https://metalinjection.net/upcoming-releases/heavy-new-releases/the-weekly-injection-new-releases-from-black-sabbath-ozzy-osbourne-heilung-knife-and-more-out-12-11-12-25"
+   },
+   "img": "https://cdn-images.dzcdn.net/images/cover/0b082abddf5674a7b1cb1e4a7414b983/500x500-000000-80-0-0.jpg",
+   "titres": 11,
+   "type": "album"
+  },
+  {
+   "artiste": "VINAI",
+   "titre": "Do It Again",
+   "date": "2026-12-25",
+   "famille": "Proche de tes artistes",
+   "raison": "Le duo italien de big room revient, proche de LUM!X, Axel Johansson et KSHMR.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c50d1bb40223e1aa320a0200212dc666/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "Cheat Codes",
+   "titre": "Last Song We Danced To",
+   "date": "2026-12-18",
+   "famille": "Proche de tes artistes",
+   "raison": "Dance-pop du trio américain, proche de Zedd, Sigala et Sam Feldt.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/3348e93936675670fc7134fb27ff8b29/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "Cat Dealers",
+   "titre": "Shawty (Low Low Low)",
+   "date": "2026-12-18",
+   "famille": "Proche de tes artistes",
+   "raison": "Le duo brésilien signe un titre house dans le sillage d'Alok.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c7d850592826578c6077e03c689c08c9/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "Jay Hardway",
+   "titre": "Take Your Pills",
+   "date": "2026-12-18",
+   "famille": "Proche de tes artistes",
+   "raison": "Electro de l'ancien protégé de Martin Garrix, proche de RYOS et Nicky Romero.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/6c3234cc696e5433db47211d39a61614/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "Blond:ish",
+   "titre": "glory (new life)",
+   "date": "2026-12-18",
+   "famille": "Proche de tes artistes",
+   "raison": "House mélodique de la DJ canadienne, proche de HUGEL.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/7068d5a9082ebda5d1dc3d541bae10e9/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
+  {
+   "artiste": "Tones and I",
+   "titre": "Hold on Tight (Zac Power Soundtrack)",
+   "date": "2026-12-24",
+   "famille": "Proche de tes artistes",
+   "raison": "Un titre pop écrit pour la bande originale de Zac Power, proche d'Imagine Dragons.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/08a8406e3661f1cf3fbb531ac0564e3e/500x500-000000-80-0-0.jpg",
+   "titres": 1,
+   "type": "single"
+  },
   {
    "artiste": "Alkpote",
    "titre": "Sodome & Gomorrhe",
@@ -152,602 +304,412 @@
   },
   {
    "artiste": "Justice",
-   "titre": "Grand Theft Auto VI: Original Score",
-   "date": "2026-12-11",
-   "famille": "Jeux vidéo et anime",
-   "raison": "La bande originale de GTA VI par Justice : une cinquantaine de titres, avec Gesaffelstein, Tame Impala ou The Weeknd. Pour toi qui écoutes Daft Punk et The Toxic Avenger.",
-   "source": {
-    "nom": "Consequence",
-    "url": "https://consequence.net/2026/12/justice-grand-theft-auto-6-score-release/"
-   },
-   "img": "https://cdn-images.dzcdn.net/images/cover/e79f46f73f256fb9f7dcacc0cc344d1b/500x500-000000-80-0-0.jpg",
-   "titres": 51,
-   "type": "album"
-  },
-  {
-   "artiste": "Alpha Wann",
-   "titre": "DU PAIN ET DES JEUX",
-   "date": "2026-12-10",
-   "famille": "Scène française",
-   "raison": "Son deuxième album studio, huit ans après « Une main lave l’autre ». Nekfeu apparaît sur « Répondeur ».",
-   "source": {
-    "nom": "Rap2France",
-    "url": "https://www.rap2france.com/news/alpha-wann-lache-enfin-du-pain-et-des-jeux-et-un-invite-cache-en-fin-de-tracklist-divise-ses-fans"
-   },
-   "img": "https://cdn-images.dzcdn.net/images/cover/daadc60d7043eead5de37d9b2f8881bf/500x500-000000-80-0-0.jpg",
-   "titres": 18,
+   "titre": "Justice",
+   "date": "2007-06-11",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Premier album du duo parisien, sorti en 2007 chez Ed Banger, avec « D.A.N.C.E. ». Proche de Daft Punk et The Toxic Avenger.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/d779ba5bc3bb32475a78909d97cf8964/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
    "artiste": "Kid Cudi",
-   "titre": "VISIONS IN THE NIGHT",
-   "date": "2026-12-11",
-   "famille": "Saluée par la critique",
-   "raison": "Il laisse le rap de côté pour un premier album dance, presque sans voix, sous le nom de RAGER. Noté 4 sur 5 par Ratings Game Music.",
-   "source": {
-    "nom": "Ratings Game Music",
-    "url": "https://ratingsgamemusic.com/2026/12/11/kid-cudi-rager-visions-in-the-night-album-review/"
-   },
-   "img": "https://cdn-images.dzcdn.net/images/cover/8b1bd336b5c11a277699f11bc261e23a/500x500-000000-80-0-0.jpg",
-   "titres": 14,
-   "type": "album"
-  },
-  {
-   "artiste": "Danger",
-   "titre": "Windblown (Original Game Soundtrack)",
-   "date": "2026-12-10",
-   "famille": "Jeux vidéo et anime",
-   "raison": "La musique électronique du jeu Windblown, du studio bordelais de Dead Cells. Dans la veine de The Toxic Avenger et Carpenter Brut.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/f7aa70cb5ffcad425ac05ea218d691ff/500x500-000000-80-0-0.jpg",
-   "titres": 17,
-   "type": "album"
-  },
-  {
-   "artiste": "Josman",
-   "titre": "MEMENTO MORI",
-   "date": "2026-12-12",
-   "famille": "Scène française",
-   "raison": "Onze titres de rap français, mis en avant comme projet de la semaine par Rap2France.",
-   "source": {
-    "nom": "Rap2France",
-    "url": "https://www.rap2france.com/sorties-rap-fr"
-   },
-   "img": "https://cdn-images.dzcdn.net/images/cover/0118df486d3372f8286a2c7ed04211a3/500x500-000000-80-0-0.jpg",
-   "titres": 11,
-   "type": "album"
-  },
-  {
-   "artiste": "Zamdane",
-   "titre": "RAHMA wa SABR",
-   "date": "2026-12-10",
-   "famille": "Scène française",
-   "raison": "Un long projet de 32 titres, pour qui aime le rap de Bigflo & Oli et Nekfeu.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/daf9f226211f768a49e741e832875937/500x500-000000-80-0-0.jpg",
-   "titres": 32,
-   "type": "album"
-  },
-  {
-   "artiste": "HANABIE.",
-   "titre": "UMAMI",
-   "date": "2026-12-11",
-   "famille": "Jeux vidéo et anime",
-   "raison": "Album de metal japonais de onze titres, dans la veine de BABYMETAL.",
-   "source": {
-    "nom": "Baware",
-    "url": "https://baware.fr/les-sorties-dalbums-du-vendredi-11-decembre-2026/"
-   },
-   "img": "https://cdn-images.dzcdn.net/images/cover/3a3d0ca7e7e1151e955d2cba7c1013e4/500x500-000000-80-0-0.jpg",
-   "titres": 11,
-   "type": "album"
-  },
-  {
-   "artiste": "mgk",
-   "titre": "06 Cleveland",
-   "date": "2026-12-11",
-   "famille": "Tu l’écoutes sans le suivre",
-   "raison": "Nouveau single.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/cea9b1be7a56d1a355de3ac3d525b306/500x500-000000-80-0-0.jpg",
-   "titres": 1,
-   "type": "single"
-  },
-  {
-   "artiste": "Zerb",
-   "titre": "Do The Dance",
-   "date": "2026-12-11",
-   "famille": "Proche de tes artistes",
-   "raison": "House, proche de HUGEL et BUNT.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/a920a0f2cd5d010eed7bb8e19169061c/500x500-000000-80-0-0.jpg",
-   "titres": 1,
-   "type": "single"
-  },
-  {
-   "artiste": "Mike Williams",
-   "titre": "Lose It All",
-   "date": "2026-12-11",
-   "famille": "Proche de tes artistes",
-   "raison": "Dance, proche de Don Diablo, Martin Garrix et R3HAB.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/0bdd9c9977a5024a9fbce861baeebbfc/500x500-000000-80-0-0.jpg",
-   "titres": 1,
-   "type": "single"
-  },
-  {
-   "artiste": "MAN WITH A MISSION",
-   "titre": "Highlights",
-   "date": "2026-12-08",
-   "famille": "Proche de tes artistes",
-   "raison": "Rock japonais, proche de ONE OK ROCK.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/a5ea55be5c23eee70a3dbfdbbddcede5/500x500-000000-80-0-0.jpg",
-   "titres": 1,
-   "type": "single"
-  },
-  {
-   "artiste": "Normandie",
-   "titre": "Black & Blue",
-   "date": "2026-12-04",
-   "famille": "Proche de tes artistes",
-   "raison": "Rock alternatif, proche de STARSET.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/2d42d0bce772de98083103d7dafc8a9f/500x500-000000-80-0-0.jpg",
-   "titres": 1,
-   "type": "single"
-  },
-  {
-   "artiste": "Pardyalone",
-   "titre": "XO",
-   "date": "2026-12-04",
-   "famille": "Proche de tes artistes",
-   "raison": "EP de six titres, entre rap et rock, proche de NF et mgk.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/244b778a5046c5b8dff5703fb873c429/500x500-000000-80-0-0.jpg",
-   "titres": 6,
-   "type": "ep"
-  },
-  {
-   "artiste": "ATRIP",
-   "titre": "PLASTERBOY",
-   "date": "2026-12-04",
-   "famille": "Proche de tes artistes",
-   "raison": "Album électro de douze titres, proche de Fred again..",
-   "img": "https://cdn-images.dzcdn.net/images/cover/659345bbd0bdc00af0cee7c82336365c/500x500-000000-80-0-0.jpg",
-   "titres": 12,
-   "type": "album"
-  },
-  {
-   "artiste": "Georgio",
-   "titre": "Héra",
-   "date": "2016-11-04",
-   "titres": 13,
-   "incontournable": true,
-   "raison": "Son deuxième album : du rap parisien introspectif. Proche de Nekfeu, Orelsan et Vald.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/946fcd437c998275dafb31f3497172ac/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Caballero & JeanJass",
-   "titre": "Double Hélice 2",
-   "date": "2017-05-12",
-   "titres": 16,
-   "incontournable": true,
-   "raison": "Le duo bruxellois, entre technique et humour. Proche de Nekfeu et Vald.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/aa0f2a3f522ea12e55b2c277abc787a1/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Lefa",
-   "titre": "Monsieur Fall",
-   "date": "2016-01-29",
-   "titres": 18,
-   "incontournable": true,
-   "raison": "Le premier album solo de cet ancien membre de la Sexion d'Assaut.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/2822702b5f41d54aa53bd14b2dfb15cc/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Jazzy Bazz",
-   "titre": "Nuit",
-   "date": "2018-09-07",
-   "titres": 12,
-   "incontournable": true,
-   "raison": "Rap parisien nocturne d'un membre de L'Entourage, le collectif de Nekfeu.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/31a0064caa8bd5055a4ee7cbebbda1df/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Damso",
-   "titre": "Ipséité",
-   "date": "2017-04-29",
-   "titres": 14,
-   "incontournable": true,
-   "raison": "Son deuxième album, devenu une référence du rap belge.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/79ba3cd515942d1dc62f49f859a374fd/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Casseurs Flowters",
-   "titre": "Orelsan et Gringe sont les Casseurs Flowters",
-   "date": "2013-11-18",
-   "titres": 18,
-   "incontournable": true,
-   "raison": "Le duo d'Orelsan et Gringe : un album qui raconte une journée de deux glandeurs.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/07f3a77386f9d076395dc7782f3f1c9e/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Kanye West",
-   "titre": "My Beautiful Dark Twisted Fantasy",
-   "date": "2010-11-22",
-   "titres": 13,
-   "incontournable": true,
-   "raison": "Souvent cité parmi les meilleurs albums de rap des années 2010. Proche de Travis Scott et A$AP Rocky.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/742aba8510ba803bea51d304cf2ca786/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "J. Cole",
-   "titre": "KOD",
-   "date": "2018-04-20",
-   "titres": 12,
-   "incontournable": true,
-   "raison": "Un album court, construit autour des addictions. Proche de Logic et Kendrick Lamar.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/4ed078e752d9686414b3efc5190e2c82/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "JID",
-   "titre": "DiCaprio 2",
-   "date": "2018-12-04",
-   "titres": 14,
-   "incontournable": true,
-   "raison": "Rappeur d'Atlanta au débit très rapide, signé chez Dreamville, le label de J. Cole. Proche de Logic.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/488ca38af2bce52954ff6e0d9296592f/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Avicii",
-   "titre": "True",
-   "date": "2013-09-16",
-   "titres": 10,
-   "incontournable": true,
-   "raison": "Son premier album, avec « Wake Me Up » et « Hey Brother ». Proche d'Alan Walker et Kygo.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/ec97306735b46ec334e0ce562290775b/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Digitalism",
-   "titre": "Idealism",
-   "date": "2007-06-11",
+   "titre": "Man On The Moon II: The Legend Of Mr. Rager",
+   "date": "2010-11-09",
    "titres": 17,
    "incontournable": true,
-   "raison": "Duo électro allemand entre rock et French touch. Proche de Daft Punk et The Toxic Avenger.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/fa3d8cb626508dad1f7f3917c97a30c7/500x500-000000-80-0-0.jpg",
+   "raison": "Deuxième album de Kid Cudi, plus sombre que le premier volet. Proche de Logic, A$AP Rocky et Kendrick Lamar.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/a1237e106b3355ecac6c62c2ad79ef8d/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
-   "artiste": "The Chemical Brothers",
-   "titre": "Surrender",
-   "date": "1999-06-22",
-   "titres": 11,
-   "incontournable": true,
-   "raison": "Big beat britannique, avec « Hey Boy Hey Girl ». Proche de Daft Punk.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/269d141e05d38d3bad414f16b8f047fe/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Perturbator",
-   "titre": "Dangerous Days",
-   "incontournable": true,
-   "raison": "Synthwave sombre d'un Français, dans la lignée de Carpenter Brut.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/d0156c44f6e215698a6deca817c07fe5/500x500-000000-80-0-0.jpg",
-   "titres": 13,
-   "type": "album",
-   "date": "2014-06-17"
-  },
-  {
-   "artiste": "Clean Bandit",
-   "titre": "New Eyes",
-   "date": "2014-06-02",
-   "titres": 13,
-   "incontournable": true,
-   "raison": "Pop électro avec violons, dont « Rather Be ». Proche d'Ofenbach et Kygo.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/0dbc84970a37a92cbdf2909013ffee1f/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Bastille",
-   "titre": "All This Bad Blood",
-   "date": "2013-11-25",
-   "titres": 25,
-   "incontournable": true,
-   "raison": "La version enrichie de leur premier album, avec « Pompeii ». Proche d'Imagine Dragons.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/2c9448000e49a026ea151de606b0d46c/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Hollywood Undead",
-   "titre": "Swan Songs",
-   "date": "2008-02-09",
+   "artiste": "Dinos",
+   "titre": "Stamina,",
+   "date": "2020-11-26",
    "titres": 14,
    "incontournable": true,
-   "raison": "Leur premier album, entre rap et rock alternatif. Proche de Linkin Park et STARSET.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/ce461a9aec1f5ded4c331649f944fbac/500x500-000000-80-0-0.jpg",
+   "raison": "Album de Dinos sorti en 2020, rap introspectif proche de Nekfeu et Vald.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/535769046996845c781b8d795ec6d07f/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
-   "artiste": "Nothing More",
-   "titre": "SPIRITS",
-   "date": "2022-10-14",
-   "titres": 13,
+   "artiste": "Roméo Elvis",
+   "titre": "Chocolat",
+   "date": "2019-04-12",
+   "titres": 19,
    "incontournable": true,
-   "raison": "Rock alternatif puissant et moderne. Proche de STARSET et Three Days Grace.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/45d521e1ce4ed754534491616fc10352/500x500-000000-80-0-0.jpg",
+   "raison": "Premier album solo du rappeur bruxellois, sorti en 2019. Proche de Nekfeu, Orelsan et Disiz.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/35c32b9d794aee8a374b9dfb625d80fe/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
-   "artiste": "Måneskin",
-   "titre": "Teatro d'ira - Vol. I",
-   "date": "2021-03-19",
-   "titres": 8,
-   "incontournable": true,
-   "raison": "Le rock italien de leur victoire à l'Eurovision 2021. Proche de Twenty One Pilots.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/c597e4485f992fd3fdb43deba021e1cb/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Mike Shinoda",
-   "titre": "Post Traumatic",
-   "date": "2018-06-15",
-   "titres": 16,
-   "incontournable": true,
-   "raison": "L'album solo du cofondateur de Linkin Park.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/9c3170c292bfb04eb9bb2ac146901dee/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Darren Korb",
-   "titre": "Hades: Original Soundtrack",
-   "incontournable": true,
-   "raison": "La bande originale du jeu Hades, entre rock et guitares acoustiques. Proche de Lorien Testard.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/be42451cfbb5b2b76a2af9b74c2eaa3f/500x500-000000-80-0-0.jpg",
-   "titres": 30,
-   "type": "album",
-   "date": "2020-09-16"
-  },
-  {
-   "artiste": "Christopher Larkin",
-   "titre": "Hollow Knight (Original Soundtrack)",
-   "incontournable": true,
-   "raison": "La bande originale du jeu Hollow Knight, orchestrale et mélancolique. Proche de Lorien Testard.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/ae941846e4fcc58ec712bdf929254765/500x500-000000-80-0-0.jpg",
-   "titres": 26,
-   "type": "album",
-   "date": "2017-02-10"
-  },
-  {
-   "artiste": "Bloodywood",
-   "titre": "Rakshak",
-   "incontournable": true,
-   "raison": "Metal indien qui mêle instruments traditionnels et rap. Proche de BABYMETAL.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/511feb5626e6817532f7efac9a3a1638/500x500-000000-80-0-0.jpg",
-   "titres": 10,
-   "type": "album",
-   "date": "2022-07-27"
-  },
-  {
-   "artiste": "Anyma",
-   "titre": "Genesys",
-   "date": "2023-08-11",
-   "titres": 14,
-   "rattrapage": true,
-   "raison": "Techno mélodique et sombre : le premier album d’Anyma, moitié du duo Tale Of Us.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/c295e6f1c8ac6f09ecab8215fd16f197/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Calvin Harris",
-   "titre": "18 Months",
-   "date": "2012-10-26",
-   "titres": 16,
-   "rattrapage": true,
-   "raison": "L’album de « Feel So Close », « Sweet Nothing » et « We Found Love ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/34388e91d8f94f734cecedf76bb642d1/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Ludwig Göransson",
-   "titre": "Oppenheimer (Original Motion Picture Soundtrack)",
-   "date": "2023-07-21",
-   "titres": 24,
-   "rattrapage": true,
-   "raison": "La musique du film de Christopher Nolan, récompensée par l’Oscar de la meilleure musique.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/8774051022c7ae33d0f2753a4280deb9/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Ninho",
-   "titre": "Destin",
-   "date": "2019-03-22",
-   "titres": 18,
-   "rattrapage": true,
-   "raison": "Avec « Lettre à une femme » et « Maman ne le sait pas ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/ac0ec199892ba83b2f8969a592530a79/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Sneazzy",
-   "titre": "NOUVO MODE",
-   "date": "2020-03-06",
-   "titres": 20,
-   "rattrapage": true,
-   "raison": "Le rappeur de 1995, le groupe de Nekfeu, en solo.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/a459ee5165a37685040c45db2235c479/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Juice WRLD",
-   "titre": "Goodbye & Good Riddance",
-   "date": "2018-12-10",
-   "titres": 17,
-   "rattrapage": true,
-   "raison": "Son premier album, celui de « Lucid Dreams ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/f8c4db1b0f346d6e4b1558f734ad4523/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Galantis",
-   "titre": "Pharmacy",
-   "date": "2015-06-05",
-   "titres": 13,
-   "rattrapage": true,
-   "raison": "Le premier album du duo suédois, avec « Runaway (U & I) ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/5cef4beef06c10544e05da7769150f2b/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Nine Lashes",
-   "titre": "World We View",
-   "date": "2012-02-10",
-   "titres": 11,
-   "rattrapage": true,
-   "raison": "Rock alternatif de 2012, onze titres.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/f10aba18904fe005ef56d1a0771e4a1c/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Linkin Park",
-   "titre": "LIVING THINGS",
-   "date": "2012-06-20",
-   "titres": 12,
-   "rattrapage": true,
-   "raison": "Leur album de 2012, avec « Burn It Down ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/0ce480e7723712dee352c68fdfef2599/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Twenty One Pilots",
-   "titre": "Vessel",
-   "date": "2013-01-04",
-   "titres": 12,
-   "rattrapage": true,
-   "raison": "L’album d’avant « Blurryface », avec « Car Radio » et « Holding On to You ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/b44fcb9ab89663fa6a965958cc48b177/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Orelsan",
-   "titre": "Le Chant des sirènes",
-   "date": "2011-09-26",
-   "titres": 16,
-   "rattrapage": true,
-   "raison": "Son deuxième album, avec « Raelsan » et « La terre est ronde ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/df92a3f9eece374346452bea687278f1/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Kölsch",
-   "titre": "1977",
-   "date": "2013-06-24",
-   "titres": 13,
-   "rattrapage": true,
-   "raison": "Techno mélodique, premier volet d’une trilogie nommée d’après des années.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/a2b9e2f48c19373bc3b37e6b86628e8f/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "BABYMETAL",
-   "titre": "METAL RESISTANCE",
-   "date": "2016-04-01",
-   "titres": 12,
-   "rattrapage": true,
-   "raison": "Leur deuxième album, avec « Karate ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/1c78ed9c6a04a459d7b36a09e56bd440/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Arcane",
-   "titre": "Arcane League of Legends: Season 2 (Soundtrack from the Animated Series)",
-   "date": "2026-04-27",
-   "titres": 20,
-   "rattrapage": true,
-   "raison": "La musique de la saison 2, avec Linkin Park et Stray Kids.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/758ccd25e7a5d725bcaf6294a566ddf2/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Columbine",
-   "titre": "Enfants terribles",
-   "date": "2017-04-21",
-   "titres": 13,
-   "rattrapage": true,
-   "raison": "Le premier album du collectif rennais, avec « Talkie-Walkie ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/6431be6fcd13124cbc56867857022a49/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "The Weeknd",
-   "titre": "After Hours",
-   "date": "2020-03-20",
-   "titres": 14,
-   "rattrapage": true,
-   "raison": "L’album de « Blinding Lights ».",
-   "img": "https://cdn-images.dzcdn.net/images/cover/f520bf0be2e3cfc476824e75d20a164a/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Agoria",
-   "titre": "Drift",
-   "date": "2019-04-26",
-   "titres": 10,
-   "rattrapage": true,
-   "raison": "Électro du Lyonnais Agoria.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/d1031a9a72c3ef892e168ec511647dde/500x500-000000-80-0-0.jpg",
-   "type": "album"
-  },
-  {
-   "artiste": "Hardwell",
-   "titre": "United We Are",
-   "date": "2015-01-23",
+   "artiste": "Gringe",
+   "titre": "Enfant lune",
+   "date": "2018-11-30",
    "titres": 15,
-   "rattrapage": true,
-   "raison": "Le premier album studio de Hardwell, électro de festival.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/1fb103f73745945e51ad3fc1f361eeb6/500x500-000000-80-0-0.jpg",
+   "incontournable": true,
+   "raison": "Premier album solo de Gringe, l'acolyte d'Orelsan dans Casseurs Flowters.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/b492bcdc371c57b7b8c0d549e8c55808/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
-   "artiste": "Alan Walker",
-   "titre": "World Of Walker",
-   "date": "2021-11-26",
+   "artiste": "Stromae",
+   "titre": "Cheese",
+   "date": "2010-06-14",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Premier album de Stromae, avec « Alors on danse ». Entre dance et chanson, proche d'Orelsan.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/43bd78a4753df33da9efc2207c4286ee/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Népal",
+   "titre": "Adios Bahamas",
+   "date": "2020-01-10",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Unique album du rappeur parisien, sorti en 2020 après sa mort. Proche de Nekfeu.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/ca7a7ec518e3f151b04a36ed53dc2919/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Luidji",
+   "titre": "Tristesse Business : Saison 1",
+   "date": "2020-03-17",
+   "titres": 18,
+   "incontournable": true,
+   "raison": "Album concept de Luidji sorti en 2020, rap mélodique proche de Nekfeu et Disiz.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/3f0b969126314b6863b20a829ae00498/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Mr. Oizo",
+   "titre": "Lambs Anger",
+   "date": "2008-11-17",
+   "titres": 18,
+   "incontournable": true,
+   "raison": "Album electro de Mr. Oizo chez Ed Banger, proche de Daft Punk et The Toxic Avenger.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/2f73d4f459b6a608ecc70bbd2beaf0b3/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Keiichi Okabe",
+   "titre": "NieR:Automata Original Soundtrack",
+   "date": "2017-03-29",
+   "titres": 46,
+   "incontournable": true,
+   "raison": "La bande originale du jeu NieR:Automata, composée par Keiichi Okabe et MONACA, avec chants et orchestre. Pour qui aime Lorien Testard et les musiques d'anime.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c07a6b26ce180c26201700d9e461935a/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Thousand Foot Krutch",
+   "titre": "The End Is Where We Begin",
+   "date": "2012-04-17",
    "titres": 15,
-   "rattrapage": true,
-   "raison": "Son album de 2021, électro mélodique.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/364dad8523668a7240f6311185658318/500x500-000000-80-0-0.jpg",
+   "incontournable": true,
+   "raison": "Rock alternatif canadien musclé, proche de STARSET et Nine Lashes.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/ac1c7fecab926478ee577c9a8248e34b/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
-   "artiste": "Joachim Pastor",
-   "titre": "Greater Message",
-   "date": "2021-09-03",
-   "titres": 13,
+   "artiste": "From Ashes To New",
+   "titre": "Blackout",
+   "date": "2023-07-28",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Rock et metal mêlés de rap, proche de STARSET.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c69b6e2859062f5dbc04a82ed7463e90/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "AWOLNATION",
+   "titre": "Megalithic Symphony",
+   "date": "2011-03-15",
+   "titres": 14,
+   "incontournable": true,
+   "raison": "Premier album d'AWOLNATION, avec « Sail ». Rock alternatif proche de Twenty One Pilots.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c20f899a47a6bee3417697368811b9e5/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "YUNGBLUD",
+   "titre": "weird!",
+   "date": "2021-03-29",
+   "titres": 14,
+   "incontournable": true,
+   "raison": "Deuxième album de YUNGBLUD, pop-punk proche de Twenty One Pilots et mgk.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/64dccb7337e3c26be08991396c3ee695/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Schoolboy Q",
+   "titre": "Blank Face LP",
+   "date": "2016-07-08",
+   "titres": 17,
+   "incontournable": true,
+   "raison": "Album de Schoolboy Q, membre du collectif TDE avec Kendrick Lamar. Proche aussi de Logic et A$AP Rocky.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/05513d6c4dc199a3b1558417282b1d7f/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Big Sean",
+   "titre": "I Decided.",
+   "date": "2017-02-03",
+   "titres": 14,
+   "incontournable": true,
+   "raison": "Quatrième album de Big Sean, rappeur de Détroit proche de Logic et Drake.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/25f03aa47b78ea53d70c615d4c213f80/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Don Toliver",
+   "titre": "Heaven Or Hell",
+   "date": "2020-03-13",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Premier album de Don Toliver, protégé de Travis Scott. Proche aussi de Drake.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/35b209d0371238a161b56b47cb699c83/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Vicetone",
+   "titre": "Legacy",
+   "date": "2021-04-02",
+   "titres": 10,
+   "incontournable": true,
+   "raison": "Premier album du duo néerlandais, dance mélodique proche d'Alan Walker et Zedd.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/2521d39699bc83f122de37dbc8f1f865/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Krewella",
+   "titre": "Get Wet",
+   "date": "2013-09-20",
+   "titres": 12,
+   "incontournable": true,
+   "raison": "Premier album du groupe de Chicago, entre EDM et dubstep, proche de Zedd et ILLENIUM.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/742e614035efcf710f0124af5cd63395/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Gareth Emery",
+   "titre": "THE LASERS",
+   "date": "2020-07-09",
+   "titres": 10,
+   "incontournable": true,
+   "raison": "Album trance de Gareth Emery, proche d'Armin van Buuren.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/de5ee3694605d6c2a9fd2c6e1450fd97/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "ROSALÍA",
+   "titre": "MOTOMAMI",
+   "date": "2022-03-18",
+   "titres": 16,
    "rattrapage": true,
-   "raison": "Techno mélodique du Français Joachim Pastor.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/aa77e1e6d75508e67de55f5ef8797af2/500x500-000000-80-0-0.jpg",
+   "raison": "Flamenco, reggaeton et expérimentations électroniques dans le troisième album de ROSALÍA.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c9f9dbb45882f60cdcd4d66953aeaed7/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
    "artiste": "Bring Me The Horizon",
-   "titre": "That's The Spirit",
-   "date": "2015-09-11",
-   "titres": 11,
+   "titre": "POST HUMAN: SURVIVAL HORROR",
+   "date": "2020-10-30",
+   "titres": 9,
    "rattrapage": true,
-   "raison": "L'album où le groupe passe du metalcore à un rock plus mélodique.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/dd6af81a0d098fdd32e824fd43f2635d/500x500-000000-80-0-0.jpg",
+   "raison": "Un projet court et rageur où BMTH revient au metal, avec BABYMETAL et Amy Lee en invitées.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/1e55355d3418513d0577950b484af017/500x500-000000-80-0-0.jpg",
    "type": "album"
   },
   {
-   "artiste": "S-Crew",
-   "titre": "Destins liés",
-   "date": "2016-06-18",
+   "artiste": "Travis Scott",
+   "titre": "Rodeo",
+   "date": "2015-09-04",
    "titres": 16,
    "rattrapage": true,
-   "raison": "Le deuxième album du groupe de Nekfeu, Framal, 2zer et Mekra.",
-   "img": "https://cdn-images.dzcdn.net/images/cover/e4066e258e4fc78959a8a39675dbb96c/500x500-000000-80-0-0.jpg",
+   "raison": "Le premier album de Travis Scott, avec « Antidote ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/c6fe182fb0f3485428906c7b21873046/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Rudimental",
+   "titre": "We the Generation",
+   "date": "2015-10-02",
+   "titres": 18,
+   "rattrapage": true,
+   "raison": "Drum and bass et soul britannique dans le deuxième album de Rudimental.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/590279a91d518af9b3462d36952331b8/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Dua Lipa",
+   "titre": "Future Nostalgia",
+   "date": "2020-10-30",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Pop disco de Dua Lipa, avec « Levitating » et « Don't Start Now ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/f8364f090ba04f1b19b381ec0390f3e4/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Ludwig Göransson",
+   "titre": "Black Panther (Original Score)",
+   "date": "2018-02-16",
+   "titres": 28,
+   "rattrapage": true,
+   "raison": "La musique du film Black Panther, entre orchestre et percussions africaines, oscarisée en 2019.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/a0ded7528a59d87caec6e7409757e9fd/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Kavinsky",
+   "titre": "OutRun",
+   "date": "2013-02-25",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Le premier album de Kavinsky, synthwave inspirée des films des années 80, avec « Nightcall ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/b32ccd92d861b9c10588a1fc0f29b145/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Møme",
+   "titre": "Flashback FM",
+   "date": "2021-02-12",
+   "titres": 15,
+   "rattrapage": true,
+   "raison": "Électro solaire du Niçois Møme, pensée comme une radio imaginaire.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/48eff4abde435ae4c1605885d2206481/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Aimer",
+   "titre": "daydream",
+   "date": "2016-10-07",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Pop rock japonaise d'Aimer, voix connue pour ses génériques d'anime.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/0bbb353b9301927bc1ac1c0e48f92f34/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Tinlicker",
+   "titre": "This Is Not Our Universe",
+   "date": "2019-09-27",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Le premier album du duo néerlandais, électro mélodique et planante.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/7d10e3c82424d34e054f0efd86112ae9/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Purple Disco Machine",
+   "titre": "Soulmatic",
+   "date": "2017-10-20",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Le premier album de Purple Disco Machine, house et disco.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/3d02c78bbd8e4cd188f47138aa7088da/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Ben Böhmer",
+   "titre": "Breathing",
+   "date": "2019-11-22",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Le premier album de Ben Böhmer, électro mélodique et douce.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/6f17dece55cb7442b597a8867393cfb1/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Daft Punk",
+   "titre": "Homework",
+   "date": "1997-01-16",
+   "titres": 16,
+   "rattrapage": true,
+   "raison": "Le premier album de Daft Punk, plus brut que la suite, avec « Around the World » et « Da Funk ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/b870579c8650cd59b1cce656dde2ef17/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Joris Delacroix",
+   "titre": "Night Visions",
+   "date": "2018-06-22",
+   "titres": 10,
+   "rattrapage": true,
+   "raison": "House mélodique du DJ français Joris Delacroix.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/d9aa3782fa8412746eec87ae93024b94/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Vitalic",
+   "titre": "Flashmob",
+   "date": "2009-09-28",
+   "titres": 14,
+   "rattrapage": true,
+   "raison": "Le deuxième album de Vitalic, électro française entre disco et techno.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/637828a51284b9c9c3a7ace7160f5a85/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Carpenter Brut",
+   "titre": "Leather Terror",
+   "date": "2022-03-31",
+   "titres": 12,
+   "rattrapage": true,
+   "raison": "Synthwave sombre et métallique, suite de Leather Teeth.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/9273af0771a14d6c8775ea2787229b50/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "ONE OK ROCK",
+   "titre": "Ambitions",
+   "date": "2017-01-13",
+   "titres": 14,
+   "rattrapage": true,
+   "raison": "Rock japonais énergique, l'album qui a fait connaître ONE OK ROCK hors du Japon.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/2f4ac39d0cad6660842b2f6da1fc5fea/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Three Days Grace",
+   "titre": "One-X",
+   "date": "2006-06-25",
+   "titres": 12,
+   "rattrapage": true,
+   "raison": "Rock alternatif canadien, avec « Animal I Have Become » et « Never Too Late ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/2bda9b70f023c72f8afa9e3e673abeb4/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Disiz",
+   "titre": "Pacifique",
+   "date": "2017-06-09",
+   "titres": 20,
+   "rattrapage": true,
+   "raison": "Rap mélodique et chanson dans un album plus calme de Disiz.",
+   "img": "https://cdn-images.dzcdn.net/images/cover/343413c3a7f561f1e097ffb501dfaa67/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Imagine Dragons",
+   "titre": "Smoke + Mirrors",
+   "date": "2015-02-17",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Le deuxième album d'Imagine Dragons, plus rock que le premier, avec « Shots ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/f778ecc964c57c30c082444c22bf3264/500x500-000000-80-0-0.jpg",
+   "type": "album"
+  },
+  {
+   "artiste": "Sub Focus",
+   "titre": "Torus",
+   "date": "2013-09-30",
+   "titres": 13,
+   "rattrapage": true,
+   "raison": "Drum and bass britannique, avec « Endorphins » et « Turn Back Time ».",
+   "img": "https://cdn-images.dzcdn.net/images/cover/9b4344dcee31252705494dd96f9be4a4/500x500-000000-80-0-0.jpg",
    "type": "album"
   }
  ],
@@ -773,7 +735,29 @@
   "eric prydz|opus",
   "league of legends|warsongs",
   "kendrick lamar|to pimp a butterfly",
-  "todiefor|cross øver"
+  "todiefor|cross øver",
+  "anyma|genesys",
+  "calvin harris|18 months",
+  "ludwig goransson|oppenheimer",
+  "ninho|destin",
+  "sneazzy|nouvo mode",
+  "juice wrld|goodbye good riddance",
+  "galantis|pharmacy",
+  "nine lashes|world we view",
+  "linkin park|living things",
+  "twenty one pilots|vessel",
+  "orelsan|le chant des sirenes",
+  "kolsch|1977",
+  "babymetal|metal resistance",
+  "arcane|arcane league of legends season 2",
+  "columbine|enfants terribles",
+  "the weeknd|after hours",
+  "agoria|drift",
+  "hardwell|united we are",
+  "alan walker|world of walker",
+  "joachim pastor|greater message",
+  "bring me the horizon|that s the spirit",
+  "s crew|destins lies"
  ],
  "incontournables": [
   "Georgio",
@@ -797,6 +781,26 @@
   "Mike Shinoda",
   "Darren Korb",
   "Christopher Larkin",
-  "Bloodywood"
+  "Bloodywood",
+  "Justice",
+  "Kid Cudi",
+  "Dinos",
+  "Roméo Elvis",
+  "Gringe",
+  "Stromae",
+  "Népal",
+  "Luidji",
+  "Mr. Oizo",
+  "Keiichi Okabe",
+  "Thousand Foot Krutch",
+  "From Ashes To New",
+  "AWOLNATION",
+  "YUNGBLUD",
+  "Schoolboy Q",
+  "Big Sean",
+  "Don Toliver",
+  "Vicetone",
+  "Krewella",
+  "Gareth Emery"
  ]
 }
