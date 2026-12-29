@@ -164,7 +164,7 @@ function listeDecouv() {
     const cle = cleAlb(d.artiste, d.titre), t = trouve[cle] || {}, n = ancien ? possedes(d) : 0;
     if (t.id && retires.has(t.id)) continue;   // masqué avec une version plus ancienne du site
     if (retires.has('d:' + cle)) continue;
-    L.push({ id: 'd:' + cle, cle, nom: d.titre, art: d.artiste, date: d.date, n: t.n || d.titres || 1, type: d.type === 'album' ? 'album' : 'single', img: d.img || t.img || '',
+    L.push({ id: 'd:' + cle, cle, nom: d.titre, art: d.artiste, date: d.date, n: t.n || d.titres || 1, type: d.type === 'album' ? 'album' : 'single', img: d.img || t.img || '', imgWeb: d.img_web || t.img || '',
       rattrapage: !!ancien, inc: !!d.incontournable, connu: artisteConnu(d) || S.has(plat(d.artiste)), famille: ancien ? '' : d.famille, pourquoi: d.raison + (n ? ` Tu en as déjà ${pluriel(n, 'titre')}.` : ''), source: d.source });
   }
   return L;
@@ -305,7 +305,7 @@ function carte(s) {
   const lien = { href: lienAlb(s), target: '_blank', rel: 'noopener', on: e => ouvrirSpotify(e, s) }, bEc = h('a', { ...lien, className: 'bouton', 'aria-label': `Écouter ${s.nom} dans Spotify` }, 'Écouter'), bTi = h('button', { on: () => basc('liste') });
   const coche = h('input', { type: 'checkbox', 'aria-label': `Cocher ${s.nom}`, 'data-id': s.id, on: () => { coches.has(s.id) ? coches.delete(s.id) : coches.set(s.id, s); majLot(); } });
   const el = h('article', { className: cache ? 'masque' : '' },
-    h('a', { ...lien, className: 'pochette', 'aria-label': `Ouvrir ${s.nom} dans Spotify` }, s.img ? h('img', { src: s.img, alt: '', loading: 'lazy' }) : h('div', { className: 'sans' })),
+    h('a', { ...lien, className: 'pochette', 'aria-label': `Ouvrir ${s.nom} dans Spotify` }, s.img ? h('img', { src: s.img, alt: '', loading: 'lazy', onerror: function () { if (s.imgWeb && this.src !== s.imgWeb) this.src = s.imgWeb; } }) : h('div', { className: 'sans' })),
     h('h3', { title: s.nom }, s.nom), h('p', { className: 'artiste' }, s.art),
     h('div', { className: 'infos' }, h('p', {}, h('span', { className: 'type ' + genre(s) }, libelle(s)), h('span', { className: 'meta' }, jourCourt(s.date))),
       s.famille && h('p', {}, s.famille), s.pourquoi && h('p', {}, s.pourquoi, s.source && /^https:\/\//.test(s.source.url) ? h('span', {}, ' ', h('a', { href: s.source.url, target: '_blank', rel: 'noopener' }, s.source.nom)) : ''),
